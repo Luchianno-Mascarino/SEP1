@@ -10,40 +10,40 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="view.GameViewController">
+<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GameViewController">
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10">
-            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <TextField fx:id="searchField" prefWidth="280" promptText="Search..."/>
-            <Label text="Sort by"/>
-            <ComboBox fx:id="sortBox" prefWidth="130"/>
-            <Region HBox.hgrow="ALWAYS"/>
-            <Button onAction="#onEditSelected" text="Edit Selected"/>
-            <Button onAction="#onRemove" text="Remove"/>
+            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+            <TextField fx:id="searchField" onKeyReleased="#onSearch" prefWidth="280" promptText="Search..." />
+            <Label text="Sort by" />
+            <ComboBox fx:id="sortBox" onAction="#onSortChanged" prefWidth="130" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#onAdd" text="Add Game" />
+            <Button onAction="#onEditSelected" text="Edit Selected" />
+            <Button onAction="#onRemove" text="Remove" />
         </HBox>
     </top>
     <center>
-        <TableView fx:id="gameTable">
+        <TableView fx:id="gameTable" onKeyReleased="#onTableClicked" onMouseClicked="#onTableClicked">
             <columns>
-                <TableColumn fx:id="titleCol" text="Title"/>
-                <TableColumn fx:id="publisherCol" text="Publisher"/>
-                <TableColumn fx:id="categoriesCol" text="Categories"/>
-                <TableColumn fx:id="releaseCol" text="Release Date"/>
-                <TableColumn fx:id="statusCol" text="Status"/>
+                <TableColumn fx:id="titleCol" text="Title" />
+                <TableColumn fx:id="publisherCol" text="Publisher" />
+                <TableColumn fx:id="categoriesCol" text="Categories" />
+                <TableColumn fx:id="releaseCol" text="Release Date" />
+                <TableColumn fx:id="statusCol" text="Status" />
+                <TableColumn prefWidth="369.0" text="Description" />
             </columns>
-            <BorderPane.margin><Insets left="10" right="10"/></BorderPane.margin>
+            <BorderPane.margin><Insets left="10" right="10" /></BorderPane.margin>
         </TableView>
     </center>
     <bottom>
         <VBox spacing="6">
-            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-            <Label text="Selected Game Details"/>
-            <TextArea fx:id="detailsArea" editable="false" prefRowCount="3" wrapText="true"/>
+            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+            <Label text="Description" />
+            <TextArea fx:id="detailsArea" editable="false" prefRowCount="3" wrapText="true" />
         </VBox>
     </bottom>
 </BorderPane>
