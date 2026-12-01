@@ -7,7 +7,7 @@ public class Game implements Serializable
 {
   private String title;
   private String description = "";
-  private Date relseaseDate;
+  private Date releaseDate;
   private Publisher publisher;
   private ArrayList<Category> category;
   private boolean isPlayed,isFavorite;
@@ -17,7 +17,7 @@ public class Game implements Serializable
     this.category=new ArrayList<Category>();
       this.category.add(category);
     this.publisher=publisher;
-    this.relseaseDate=relseasedate;
+    this.releaseDate=relseasedate;
   }
 
   public Game(String title,Publisher publisher,Category category,Date relseasedate)
@@ -29,7 +29,7 @@ public class Game implements Serializable
   public Game(String title)
   {
     this.title=title;
-    relseaseDate=null;
+    releaseDate=null;
     publisher=null;
     this.category=new ArrayList<Category>();
   }
@@ -94,7 +94,7 @@ public class Game implements Serializable
 
   public Date getRelseaseDate()
   {
-    return relseaseDate;
+    return releaseDate;
   }
 
   public boolean isFavourite()
@@ -111,7 +111,7 @@ public class Game implements Serializable
   }
   public void removeDate()
   {
-    relseaseDate=null;
+    releaseDate=null;
   }
   public void removeCategory()
   {
@@ -143,7 +143,7 @@ public class Game implements Serializable
   }
   public void setReleaseDate(Date date)
   {
-    relseaseDate=date;
+    releaseDate=date;
   }
 
   public String toString()
