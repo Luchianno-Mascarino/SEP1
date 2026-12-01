@@ -30,11 +30,10 @@
         <TableView fx:id="gameTable" onKeyReleased="#onTableClicked" onMouseClicked="#onTableClicked">
             <columns>
                 <TableColumn fx:id="titleCol" text="Title" />
-                <TableColumn fx:id="publisherCol" text="Publisher" />
-                <TableColumn fx:id="categoriesCol" text="Categories" />
-                <TableColumn fx:id="releaseCol" text="Release Date" />
-                <TableColumn fx:id="statusCol" text="Status" />
-                <TableColumn prefWidth="369.0" text="Description" />
+                <TableColumn fx:id="publisherCol" prefWidth="153.0" text="Publisher" />
+                <TableColumn fx:id="categoriesCol" prefWidth="195.0" text="Categories" />
+                <TableColumn fx:id="releaseCol" prefWidth="169.0" text="Release Date" />
+                <TableColumn fx:id="statusCol" prefWidth="169.0" text="Status" />
             </columns>
             <BorderPane.margin><Insets left="10" right="10" /></BorderPane.margin>
         </TableView>
