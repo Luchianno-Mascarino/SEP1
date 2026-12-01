@@ -1,0 +1,85 @@
+/* ===== Base dark theme ===== */
+.root, .tab-pane {
+    -fx-base: #1f2a33;
+    -fx-background: #1f2a33;
+    -fx-control-inner-background: #24313b;
+    -fx-control-inner-background-alt: #1f2b34;
+    -fx-accent: #2f6f9f;
+    -fx-focus-color: #3b8bc2;
+    -fx-faint-focus-color: transparent;
+    -fx-text-base-color: #e8eef2;
+    -fx-font-size: 14px;
+}
+
+/* ===== Tabs ===== */
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #2a3945;
+    -fx-background-radius: 3 3 0 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #34495a;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #e8eef2;
+}
+
+/* ===== Controls ===== */
+.text-field, .text-area, .combo-box-base {
+    -fx-background-color: #24313b;
+    -fx-text-fill: #e8eef2;
+    -fx-prompt-text-fill: #7d8c98;
+}
+.text-area .content {
+    -fx-background-color: #24313b;
+}
+.button {
+    -fx-background-color: #2a3945;
+    -fx-border-color: #3a4c5a;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-text-fill: #e8eef2;
+}
+.button:hover   { -fx-background-color: #34495a; }
+.button:pressed { -fx-background-color: #2f6f9f; }
+
+/* ===== Table ===== */
+.table-view {
+    -fx-background-color: #24313b;
+    -fx-border-color: #3a4c5a;
+}
+.table-view .column-header-background {
+    -fx-background-color: #2a3945;
+}
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #2a3945;
+    -fx-border-color: #3a4c5a;
+    -fx-border-width: 0 1 1 0;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #e8eef2;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #24313b;
+    -fx-text-background-color: #e8eef2;
+}
+.table-row-cell:odd {
+    -fx-background-color: #1f2b34;
+}
+.table-row-cell:selected {
+    -fx-background-color: #2f6f9f;
+}
+.table-cell {
+    -fx-text-fill: #e8eef2;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ===== Status pills ===== */
+.pill {
+    -fx-padding: 2 12 2 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+}
+.pill-available { -fx-background-color: #2e8b3d; }
+.pill-lent      { -fx-background-color: #d9941e; }
