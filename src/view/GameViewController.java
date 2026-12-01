@@ -52,7 +52,7 @@ public class GameViewController
     titleCol.setCellValueFactory(new PropertyValueFactory<Game, Object>("title"));
     publisherCol.setCellValueFactory(new PropertyValueFactory<Game, Object>("publisher"));
     categoriesCol.setCellValueFactory(new PropertyValueFactory<Game, Object>("categoriesText"));
-    releaseCol.setCellValueFactory(new PropertyValueFactory<Game, Object>("releasesDate"));
+    releaseCol.setCellValueFactory(new PropertyValueFactory<Game, Object>("relseaseDate"));
     statusCol.setCellValueFactory(new PropertyValueFactory<Game, Object>("status"));
 
     sortBox.getItems().add(SORT_TITLE);
@@ -448,7 +448,7 @@ public class GameViewController
     return new Date(day, month, year);
   }
 
-  //  helpers
+  // ----------------------------------------------------------------- helpers
 
   // The publisher's name, or "" if the game has no publisher
   private String publisherName(Game game)
