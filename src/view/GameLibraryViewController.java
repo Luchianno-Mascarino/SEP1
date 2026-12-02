@@ -99,7 +99,7 @@ public class GameLibraryViewController
       protected void updateItem(String status, boolean empty)
       {
         super.updateItem(status, empty);
-        getStyleClass().removeAll("status-available", "status-lent");
+        getStyleClass().removeAll("pill", "pill-available", "pill-lent");
         if (empty || status == null)
         {
           setText(null);
@@ -107,13 +107,14 @@ public class GameLibraryViewController
         else
         {
           setText(status);
-          if (status.equalsIgnoreCase("Lent Out"))
+          getStyleClass().add("pill");
+          if (status.toLowerCase().contains("lent"))
           {
-            getStyleClass().add("status-lent");
+            getStyleClass().add("pill-lent");
           }
           else
           {
-            getStyleClass().add("status-available");
+            getStyleClass().add("pill-available");
           }
         }
       }
