@@ -1,6 +1,97 @@
 package model;
 
-public class GameLibrary
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Represents the user's collection of games in the Game Library System.
+ *
+ * @author Yordan
+ * @version 1.0
+ */
+public class GameLibrary implements Serializable
 {
-  private int number;
+  private List<Game> games;
+
+  /**
+   * No-argument constructor initializing an empty game collection.
+   */
+  public GameLibrary()
+  {
+    this.games = new ArrayList<Game>();
+  }
+
+  /**
+   * Adds a game to the library if it is not null and not already present.
+   *
+   * @param game the game to add
+   */
+  public void addGame(Game game)
+  {
+    if (game == null)
+    {
+      throw new IllegalArgumentException("Game cannot be null");
+    }
+    if (!games.contains(game))
+    {
+      games.add(game);
+    }
+  }
+
+  /**
+   * Removes a game from the library.
+   *
+   * @param game the game to remove
+   */
+  public void removeGame(Game game)
+  {
+    if (game != null)
+    {
+      games.remove(game);
+    }
+  }
+
+  /**
+   * Gets the list of games currently in the library.
+   *
+   * @return the list of Game objects
+   */
+  public List<Game> getGames()
+  {
+    return games;
+  }
+
+  /**
+   * Returns a string representation of all games in the library.
+   *
+   * @return formatted string containing every game in the collection
+   */
+  @Override
+  public String toString()
+  {
+    String result = "";
+    for (int i = 0; i < games.size(); i++)
+    {
+      result += games.get(i).toString() + "\n";
+    }
+    return result;
+  }
+
+  /**
+   * Compares this GameLibrary with another object for equality.
+   *
+   * @param obj the object to compare with
+   * @return true if both objects are GameLibrary instances with equal game lists
+   */
+  @Override
+  public boolean equals(Object obj)
+  {
+    if (obj == null || getClass() != obj.getClass())
+    {
+      return false;
+    }
+    GameLibrary other = (GameLibrary) obj;
+    return games.equals(other.games);
+  }
 }

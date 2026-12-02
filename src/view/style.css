@@ -75,6 +75,22 @@
     -fx-alignment: CENTER_LEFT;
 }
 
+/* ===== Selected Game Details ===== */
+.details-panel {
+    -fx-background-color: #1a242c;
+    -fx-border-color: #3a4c5a transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.details-heading {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e8eef2;
+}
+.details-description {
+    -fx-font-size: 13px;
+    -fx-text-fill: #c8d4dc;
+}
+
 /* ===== Status pills ===== */
 .pill {
     -fx-padding: 2 12 2 12;

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="view.GameLibraryViewController">
+  <padding>
+    <Insets top="12.0" right="16.0" bottom="8.0" left="16.0" />
+  </padding>
+
+  <top>
+    <VBox spacing="8.0">
+      <padding>
+        <Insets bottom="10.0" />
+      </padding>
+      <children>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+          <children>
+            <TextField fx:id="searchField" prefWidth="230.0" promptText="Search..." />
+            <ComboBox fx:id="searchCriteriaBox" prefWidth="150.0" />
+            <Button fx:id="searchButton" text="Search" onAction="#handleSearch" />
+            <Button fx:id="resetButton" text="Reset" onAction="#handleReset" />
+            <Label text="Sort by" />
+            <ComboBox fx:id="sortCriteriaBox" prefWidth="165.0" onAction="#handleSort" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="editSelectedButton" text="Edit Selected" onAction="#handleEditSelected" />
+            <Button fx:id="removeButton" text="Remove" onAction="#handleRemoveGame" />
+          </children>
+        </HBox>
+        <Label fx:id="statusLabel" text="0 games in library" />
+      </children>
+    </VBox>
+  </top>
+
+  <center>
+    <TableView fx:id="gamesTable" VBox.vgrow="ALWAYS">
+      <columns>
+        <TableColumn fx:id="titleColumn" prefWidth="250.0" text="Title" />
+        <TableColumn fx:id="publisherColumn" prefWidth="180.0" text="Publisher" />
+        <TableColumn fx:id="categoriesColumn" prefWidth="210.0" text="Categories" />
+        <TableColumn fx:id="releaseDateColumn" prefWidth="140.0" text="Release Date" />
+        <TableColumn fx:id="statusColumn" prefWidth="130.0" text="Status" />
+      </columns>
+    </TableView>
+  </center>
+</BorderPane>
