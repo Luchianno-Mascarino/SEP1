@@ -4,6 +4,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
+
 public class MyFileHandler
 {
    // Writes the given string to a file with the given file name

@@ -29,8 +29,8 @@ public class MainGUI
   private Tab editTab;
   private GameLibraryViewController libraryController;
   private GameViewController gameController;
-  private RandomGameViewController randomController;
-  private GameRecommendationViewController recommendationController;
+  private RandomGameTabController randomController;
+  private RecommendationsTabController recommendationController;
 
   /**
    * Builds the main layout, loads all four FXML views, and wires shared controllers.
@@ -75,7 +75,7 @@ public class MainGUI
 
     // Tab 4: Recommendations (Luchianno)
     FXMLLoader recLoader = new FXMLLoader();
-    recLoader.setLocation(getClass().getResource("GameRecommendationView.fxml"));
+    recLoader.setLocation(getClass().getResource("RecommendationsTabController.fxml"));
     Parent recView = recLoader.load();
     recommendationController = recLoader.getController();
     recommendationController.init(manager, this);

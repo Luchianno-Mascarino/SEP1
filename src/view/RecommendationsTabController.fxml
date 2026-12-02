@@ -12,7 +12,7 @@
 <VBox spacing="12.0" prefHeight="500.0" prefWidth="900.0"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="view.GameRecommendationViewController">
+      fx:controller="view.RecommendationsTabController">
 
     <padding>
         <Insets top="16.0" right="16.0" bottom="16.0" left="16.0" />
@@ -24,13 +24,13 @@
                 <Label text="Recommended Games (based on your played categories)" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Label text="Category:" />
-                <ComboBox fx:id="categoryComboBox" prefWidth="200.0" promptText="All Played Categories" />
+                <ComboBox fx:id="categoryBox" prefWidth="200.0" promptText="All Played Categories" />
                 <Button text="Generate Recommendations" onAction="#onGenerateRecommendation" />
             </children>
         </HBox>
 
 
-        <ListView fx:id="recommendedGamesList" VBox.vgrow="ALWAYS" />
+        <ListView fx:id="recommendationList" VBox.vgrow="ALWAYS" />
 
 
         <Label fx:id="statusLabel" text="" />
