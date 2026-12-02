@@ -21,4 +21,18 @@ public class Category
     this.name = name;
   }
 
+  public boolean equals(Object obj){
+    if(obj == null ||getClass() != obj.getClass()){
+      return false;
+    }
+
+    Category other = (Category)obj;
+
+    return name.equals(other.name);
+  }
+
+  public String toString(){
+    return name;
+  }
+
 }
