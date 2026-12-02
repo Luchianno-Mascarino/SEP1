@@ -2,10 +2,12 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class GameLibraryManager
 {
   private ArrayList<Game> games;
+  private Random random = new Random();
 
   public GameLibraryManager()
   {
@@ -59,6 +61,30 @@ public class GameLibraryManager
 
     return recommendations;
   }
+
+
+  public Game getRandomGame(Category category)
+  {
+    GameLibrary library = getAllGames();
+    ArrayList<Game> games;
+
+    if(category == null)
+    {
+      games = library.getAllGames();
+    }
+    else
+    {
+      games = library.getGamesByCategory(category);
+    }
+
+    if (!games.isEmpty())
+    {
+      return games.get(random.nextInt(game.size()));
+    }
+    else
+    {
+      return null;
+    }
   }
 
 

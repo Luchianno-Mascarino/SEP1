@@ -29,7 +29,7 @@ public class MainGUI
   private Tab editTab;
   private GameLibraryViewController libraryController;
   private GameViewController gameController;
-  private RandomGameViewController randomController;
+  private RandomGameTabController randomController;
   private RecommendationsTabController recommendationController;
 
   /**
