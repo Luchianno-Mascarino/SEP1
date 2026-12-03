@@ -6,12 +6,16 @@ import java.util.Random;
 
 public class GameLibraryManager
 {
+  private String fileName;
+
+
   private ArrayList<Game> games;
   private Random random = new Random();
 
-  public GameLibraryManager()
+  public GameLibraryManager(String fileName)
   {
     games = new ArrayList<>();
+    this.fileName = fileName;
   }
   public void addGame(Game game)
   {
