@@ -66,7 +66,7 @@ public class MainGUI
 
     // Tab 3: Random Game (Sebastian)
     FXMLLoader randomLoader = new FXMLLoader();
-    randomLoader.setLocation(getClass().getResource("RandomGame.fxml"));
+    randomLoader.setLocation(getClass().getResource("RandomGameTab.fxml"));
     Parent randomView = randomLoader.load();
     randomController = randomLoader.getController();
     randomController.init(manager, this);
