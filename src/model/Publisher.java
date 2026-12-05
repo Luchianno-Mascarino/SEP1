@@ -16,4 +16,18 @@ public class Publisher
     this.name = name;
   }
 
+  public boolean equals(Object obj){
+    if(obj == null ||getClass() != obj.getClass()){
+      return false;
+    }
+
+    Publisher other = (Publisher)obj;
+
+    return name.equals(other.name);
+  }
+
+  public String toString(){
+    return name;
+  }
+
 }
