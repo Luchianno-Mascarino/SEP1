@@ -114,6 +114,12 @@ public class GameLibraryManager
     }
   }
 
+  public ArrayList<Game> searchGames(String text){
+
+    return library.searchByTitle(text);
+
+  }
+
 
   public void removeGame(Game game)
   {

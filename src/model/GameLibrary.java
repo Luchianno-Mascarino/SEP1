@@ -3,6 +3,7 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Represents the user's collection of games in the Game Library System.
@@ -103,6 +104,26 @@ public class GameLibrary implements Serializable
       }
     }
     return gamesByCat;
+  }
+
+  public ArrayList<Game> searchByTitle(String text){
+    ArrayList<Game> searchedGames = new ArrayList<>();
+
+    if (text == null || text.isEmpty())
+    {
+      return new ArrayList<>(games);
+    }
+
+    String query = text.toLowerCase();
+
+    for(int i = 0; i < games.size(); i++){
+      String title = games.get(i).getTitle().toLowerCase();
+      if(title.contains(text)){
+        searchedGames.add(games.get(i));
+      }
+    }
+
+    return searchedGames;
   }
 
   /**
