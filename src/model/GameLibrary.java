@@ -63,6 +63,9 @@ public class GameLibrary implements Serializable
     return games;
   }
 
+  public int size(){
+    return games.size();
+  }
 
   public List<Game> getAllGames(){
     List<Game> allGames = new ArrayList<>();
@@ -118,13 +121,82 @@ public class GameLibrary implements Serializable
 
     for(int i = 0; i < games.size(); i++){
       String title = games.get(i).getTitle().toLowerCase();
-      if(title.contains(text)){
+      if(title.contains(query)){
         searchedGames.add(games.get(i));
       }
     }
-
     return searchedGames;
   }
+
+  public void sortByTitle()
+  {
+    for (int i = 0; i < games.size() - 1; i++)
+    {
+      int minIndex = i;
+      for (int j = i + 1; j < games.size(); j++)
+      {
+        if (games.get(j).getTitle().compareToIgnoreCase(games.get(minIndex).getTitle()) < 0)
+        {
+          minIndex = j;
+        }
+      }
+      Game temp = games.get(i);
+      games.set(i, games.get(minIndex));
+      games.set(minIndex, temp);
+    }
+  }
+
+  public void sortByReleaseDate()
+  {
+    for (int i = 0; i < games.size() - 1; i++)
+    {
+      int minIndex = i;
+      for (int j = i + 1; j < games.size(); j++)
+      {
+        if (games.get(j).getRelseaseDate().isBefore(games.get(minIndex).getRelseaseDate()))
+        {
+          minIndex = j;
+        }
+      }
+      Game temp = games.get(i);
+      games.set(i, games.get(minIndex));
+      games.set(minIndex, temp);
+    }
+  }
+
+  public void sortByCategory()
+  {
+    for (int i = 0; i < games.size() - 1; i++)
+    {
+      int minIndex = i;
+      for (int j = i + 1; j < games.size(); j++)
+      {
+        String catJ = "";
+        if (!games.get(j).getCategories().isEmpty())
+        {
+          catJ = games.get(j).getCategories().get(0).getCategory();
+        }
+
+        String catMin = "";
+        if (!games.get(minIndex).getCategories().isEmpty())
+        {
+          catMin = games.get(minIndex).getCategories().get(0).getCategory();
+        }
+
+        if (catJ.compareToIgnoreCase(catMin) < 0)
+        {
+          minIndex = j;
+        }
+      }
+      Game temp = games.get(i);
+      games.set(i, games.get(minIndex));
+      games.set(minIndex, temp);
+    }
+  }
+
+
+
+
 
   /**
    * Returns a string representation of all games in the library.
