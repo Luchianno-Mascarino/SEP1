@@ -106,7 +106,7 @@ public class GameLibraryManager
 
     if (!games.isEmpty())
     {
-      return games.get(random.nextInt(game.size()));
+      return games.get(random.nextInt(games.size()));
     }
     else
     {
