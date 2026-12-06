@@ -58,9 +58,15 @@ public class GameLibrary implements Serializable
    *
    * @return the list of Game objects
    */
+
   public List<Game> getGames()
   {
     return games;
+  }
+
+
+  public Game getGame(int index){
+    return games.get(index);
   }
 
   public int size(){

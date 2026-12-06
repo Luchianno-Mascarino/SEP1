@@ -10,7 +10,7 @@ public class Game implements Serializable
   private Date relseaseDate;
   private Publisher publisher;
   private ArrayList<Category> category;
-  private boolean isPlayed,isFavorite;
+  private boolean played, lentOut;
 
   public Game(Publisher publisher,Category category,Date relseasedate)
   {
@@ -18,6 +18,8 @@ public class Game implements Serializable
     this.category.add(category);
     this.publisher=publisher;
     this.relseaseDate=relseasedate;
+    this.lentOut = false;
+    this.played = false;
   }
 
   public Game(String title,Publisher publisher,Category category,Date relseasedate)
@@ -54,7 +56,7 @@ public class Game implements Serializable
   }
 
   public boolean hasCategory(Category category1){
-    if(category == null)
+    if(category1 == null)
     {
       return false;
     }
@@ -98,13 +100,6 @@ public class Game implements Serializable
     return sb.toString();
   }
 
-  public String getStatus()
-  {
-    if (isFavorite && isPlayed) return "Played, Favourite";
-    if (isFavorite) return "Favourite";
-    if (isPlayed) return "Played";
-    return "Not played";
-  }
 
   public Date getRelseaseDate()
   {
@@ -113,11 +108,11 @@ public class Game implements Serializable
 
   public boolean isFavourite()
   {
-    return isFavorite;
+    return lentOut;
   }
   public boolean isPlayed()
   {
-    return isPlayed;
+    return played;
   }
   public Publisher getPublisher()
   {
@@ -127,29 +122,26 @@ public class Game implements Serializable
   {
     relseaseDate=null;
   }
-  public void removeCategory()
+  public void removeCategory(Category category)
   {
-    category.clear();
+    if (category != null)
+    {
+      this.category.remove(category);
+    }
   }
   public void removePublisher()
   {
     publisher=null;
   }
-  public void setFavorite()
-  {
-    isFavorite=true;
-  }
+
   public void setPlayed()
   {
-    isPlayed=true;
+    played=true;
   }
-  public void setFavorite(boolean favorite)
-  {
-    isFavorite=favorite;
-  }
+
   public void setPlayed(boolean played)
   {
-    isPlayed=played;
+    this.played=played;
   }
   public void setPublisher(Publisher publisher)
   {
@@ -160,10 +152,35 @@ public class Game implements Serializable
     relseaseDate=date;
   }
 
+  public boolean isLentOut(){
+    return lentOut;
+  }
+
+  public void setLentOut(boolean lentOut){
+    this.lentOut = lentOut;
+  }
+
+  public String getStatus(){
+    if(lentOut){
+      return "Lent out";
+    }
+    return "Available";
+  }
+
   public String toString()
   {
     if(title==null)
       return "Untitled";
     else return title;
+  }
+
+  public boolean equals(Object obj)
+  {
+    if (obj == null || getClass() != obj.getClass())
+    {
+      return false;
+    }
+    Game other = (Game) obj;
+    return title.equals(other.title);
   }
 }

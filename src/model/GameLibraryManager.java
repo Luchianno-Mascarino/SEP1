@@ -52,8 +52,8 @@ public class GameLibraryManager
 
 
 
-  public List<Game> getRecommendations(Category category) {
-    List<Game> recommendations = new ArrayList<>();
+  public ArrayList<Game> getRecommendations(Category category) {
+    ArrayList<Game> recommendations = new ArrayList<>();
     List<Game> unplayedGames = library.getUnplayedGames();
 
     if(category != null){
@@ -142,10 +142,14 @@ public class GameLibraryManager
     return new ArrayList<>(library.getAllGames());
   }
 
-  public void removeGame(Game game)
+  public void removeGame(String title)
   {
-    library.removeGame(game);
-    saveGames(library);
+    Game game = library.getGameByTitle(title);
+    if(game != null){
+      library.removeGame(game);
+      saveGames(library);
+    }
+
   }
 
   public void updateGame(String oldTitle, Game game)
