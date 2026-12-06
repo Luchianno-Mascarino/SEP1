@@ -9,13 +9,13 @@ public class Game implements Serializable
   private String description = "";
   private Date relseaseDate;
   private Publisher publisher;
-  private ArrayList<Category> category;
+  private ArrayList<Category> categories;
   private boolean played, lentOut;
 
   public Game(Publisher publisher,Category category,Date relseasedate)
   {
-    this.category=new ArrayList<Category>();
-    this.category.add(category);
+    this.categories=new ArrayList<Category>();
+    this.categories.add(category);
     this.publisher=publisher;
     this.relseaseDate=relseasedate;
     this.lentOut = false;
@@ -33,7 +33,7 @@ public class Game implements Serializable
     this.title=title;
     relseaseDate=null;
     publisher=null;
-    this.category=new ArrayList<Category>();
+    this.categories=new ArrayList<Category>();
   }
   public String getTitle()
   {
@@ -47,12 +47,26 @@ public class Game implements Serializable
 
   public ArrayList<Category> getCategories()
   {
-    return category;
+    return categories;
+  }
+
+  public String getCategoriesAsText()
+  {
+    String text = "";
+    for (int i = 0; i < categories.size(); i++)
+    {
+      if (i > 0)
+      {
+        text += " / ";
+      }
+      text += categories.get(i).getName();
+    }
+    return text;
   }
 
   public void addCategory(Category category)
   {
-    this.category.add(category);
+    this.categories.add(category);
   }
 
   public boolean hasCategory(Category category1){
@@ -61,8 +75,8 @@ public class Game implements Serializable
       return false;
     }
 
-    for(int i = 0; i < category.size(); i++){
-      if(category.get(i).equals(category1)){
+    for(int i = 0; i < categories.size(); i++){
+      if(categories.get(i).equals(category1)){
         return true;
       }
     }
@@ -86,22 +100,22 @@ public class Game implements Serializable
   public String getCategoriesText()
   {
     StringBuilder sb = new StringBuilder();
-    for (int i=0;i<category.size();i++)
+    for (int i=0;i<categories.size();i++)
     {
-      if (category.get(i) != null && category.get(i).getCategory() != null)
+      if (categories.get(i) != null && categories.get(i).getCategory() != null)
       {
         if (sb.length() > 0)
         {
           sb.append(", ");
         }
-        sb.append(category.get(i).getCategory());
+        sb.append(categories.get(i).getCategory());
       }
     }
     return sb.toString();
   }
 
 
-  public Date getRelseaseDate()
+  public Date getReleaseDate()
   {
     return relseaseDate;
   }
@@ -126,7 +140,7 @@ public class Game implements Serializable
   {
     if (category != null)
     {
-      this.category.remove(category);
+      this.categories.remove(category);
     }
   }
   public void removePublisher()

@@ -19,7 +19,7 @@ public class GameLibraryManager
     this.library = loadLibrary();
   }
 
-  public GameLibrary getALlGames(){
+  public GameLibrary getAllGames(){
     return library;
   }
 

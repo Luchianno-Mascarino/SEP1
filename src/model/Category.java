@@ -1,6 +1,8 @@
 package model;
 
-public class Category
+import java.io.Serializable;
+
+public class Category implements Serializable
 {
   private String name;
 
@@ -9,16 +11,9 @@ public class Category
     this.name = name;
   }
 
-  //Gets Category name
-  public String getCategory()
+  public String getName()
   {
     return name;
-  }
-
-  //Sets category name
-  public void setCategory(String name)
-  {
-    this.name = name;
   }
 
   public boolean equals(Object obj){
