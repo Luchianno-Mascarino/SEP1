@@ -199,7 +199,7 @@ public class GameLibrary implements Serializable
       return null;
     }
 
-    for(int i = 0; games.size(); i++){
+    for(int i = 0; i < games.size(); i++){
       if(games.get(i).getTitle().equals(title)){
         return games.get(i);
       }
