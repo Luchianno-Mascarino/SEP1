@@ -3,6 +3,7 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Represents the user's collection of games in the Game Library System.
@@ -57,34 +58,184 @@ public class GameLibrary implements Serializable
    *
    * @return the list of Game objects
    */
+
   public List<Game> getGames()
   {
     return games;
   }
 
 
+  public Game getGame(int index){
+    return games.get(index);
+  }
 
-  public List<Game> getPlayedGames(){
-    List<Game> playedGames = new ArrayList<>();
+  public int size(){
+    return games.size();
+  }
+
+  public List<Game> getAllGames(){
+    List<Game> allGames = new ArrayList<>();
     for(int i = 0; i < games.size(); i++){
-      Game playedGame = games.get(i);
+      allGames.add(games.get(i));
+    }
+    return allGames;
+  }
+
+  public ArrayList<Category> getAllCategories()
+  {
+    ArrayList<Category> allCategories = new ArrayList<>();
+
+    for (int i = 0; i < games.size(); i++)
+    {
+      List<Category> gameCategories = games.get(i).getCategories();
+      for (int j = 0; j < gameCategories.size(); j++)
+      {
+        Category cat = gameCategories.get(j);
+        if (!allCategories.contains(cat))
+        {
+          allCategories.add(cat);
+        }
+      }
+    }
+
+    return allCategories;
+  }
+
+  public ArrayList<Game> getPlayedGames(){
+    ArrayList<Game> playedGames = new ArrayList<>();
+    for(int i = 0; i < games.size(); i++){
+
       if(games.get(i).isPlayed()){
-        games.add(playedGame);
+        playedGames.add(games.get(i));
       }
     }
     return playedGames;
   }
 
-  public List<Game> getUnplayedGames(){
-    List<Game> unplayedGames = new ArrayList<>();
+  public ArrayList<Game> getUnplayedGames(){
+    ArrayList<Game> unplayedGames = new ArrayList<>();
     for(int i = 0; i < games.size(); i++){
-      Game unplayedGame = games.get(i);
+
       if(!games.get(i).isPlayed()){
-        games.add(unplayedGame);
+        unplayedGames.add(games.get(i));
       }
     }
     return unplayedGames;
   }
+
+
+  public ArrayList<Game> getGamesByCategory(Category category){
+    ArrayList<Game> gamesByCat = new ArrayList<>();
+    for(int i = 0; i< games.size();i++){
+
+      if(games.get(i).hasCategory(category)){
+        gamesByCat.add(games.get(i));
+      }
+    }
+    return gamesByCat;
+  }
+
+  public ArrayList<Game> searchByTitle(String text){
+    ArrayList<Game> searchedGames = new ArrayList<>();
+
+    if (text == null || text.isEmpty())
+    {
+      return new ArrayList<>(games);
+    }
+
+    String query = text.toLowerCase();
+
+    for(int i = 0; i < games.size(); i++){
+      String title = games.get(i).getTitle().toLowerCase();
+      if(title.contains(query)){
+        searchedGames.add(games.get(i));
+      }
+    }
+    return searchedGames;
+  }
+
+  public void sortByTitle()
+  {
+    for (int i = 0; i < games.size() - 1; i++)
+    {
+      int minIndex = i;
+      for (int j = i + 1; j < games.size(); j++)
+      {
+        if (games.get(j).getTitle().compareToIgnoreCase(games.get(minIndex).getTitle()) < 0)
+        {
+          minIndex = j;
+        }
+      }
+      Game temp = games.get(i);
+      games.set(i, games.get(minIndex));
+      games.set(minIndex, temp);
+    }
+  }
+
+  public void sortByReleaseDate()
+  {
+    for (int i = 0; i < games.size() - 1; i++)
+    {
+      int minIndex = i;
+      for (int j = i + 1; j < games.size(); j++)
+      {
+        if (games.get(j).getRelseaseDate().isBefore(games.get(minIndex).getRelseaseDate()))
+        {
+          minIndex = j;
+        }
+      }
+      Game temp = games.get(i);
+      games.set(i, games.get(minIndex));
+      games.set(minIndex, temp);
+    }
+  }
+
+  public void sortByCategory()
+  {
+    for (int i = 0; i < games.size() - 1; i++)
+    {
+      int minIndex = i;
+      for (int j = i + 1; j < games.size(); j++)
+      {
+        String catJ = "";
+        if (!games.get(j).getCategories().isEmpty())
+        {
+          catJ = games.get(j).getCategories().get(0).getCategory();
+        }
+
+        String catMin = "";
+        if (!games.get(minIndex).getCategories().isEmpty())
+        {
+          catMin = games.get(minIndex).getCategories().get(0).getCategory();
+        }
+
+        if (catJ.compareToIgnoreCase(catMin) < 0)
+        {
+          minIndex = j;
+        }
+      }
+      Game temp = games.get(i);
+      games.set(i, games.get(minIndex));
+      games.set(minIndex, temp);
+    }
+  }
+
+  public Game getGameByTitle(String title){
+    if(title == null){
+      return null;
+    }
+
+    for(int i = 0; i < games.size(); i++){
+      if(games.get(i).getTitle().equals(title)){
+        return games.get(i);
+      }
+    }
+    return null;
+  }
+
+
+
+
 
   /**
    * Returns a string representation of all games in the library.

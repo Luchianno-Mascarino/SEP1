@@ -8,12 +8,8 @@ public class Publisher
     this.name = name;
   }
 
-  public String getPublisher(){
+  public String getName(){
     return name;
-  }
-
-  public void setPublisher(String name){
-    this.name = name;
   }
 
   public boolean equals(Object obj){
