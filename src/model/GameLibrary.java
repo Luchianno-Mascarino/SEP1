@@ -63,13 +63,20 @@ public class GameLibrary implements Serializable
   }
 
 
+  public List<Game> getAllGames(){
+    List<Game> allGames = new ArrayList<>();
+    for(int i = 0; i < games.size(); i++){
+      allGames.add(games.get(i));
+    }
+    return allGames;
+  }
 
   public List<Game> getPlayedGames(){
     List<Game> playedGames = new ArrayList<>();
     for(int i = 0; i < games.size(); i++){
-      Game playedGame = games.get(i);
+
       if(games.get(i).isPlayed()){
-        games.add(playedGame);
+        playedGames.add(games.get(i));
       }
     }
     return playedGames;
@@ -78,13 +85,16 @@ public class GameLibrary implements Serializable
   public List<Game> getUnplayedGames(){
     List<Game> unplayedGames = new ArrayList<>();
     for(int i = 0; i < games.size(); i++){
-      Game unplayedGame = games.get(i);
+
       if(!games.get(i).isPlayed()){
-        games.add(unplayedGame);
+        unplayedGames.add(games.get(i));
       }
     }
     return unplayedGames;
   }
+
+
+
 
   /**
    * Returns a string representation of all games in the library.

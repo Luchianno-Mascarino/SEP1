@@ -1,10 +1,8 @@
-package Utils;
+package utils;
 
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
-
-
 
 public class MyFileHandler
 {

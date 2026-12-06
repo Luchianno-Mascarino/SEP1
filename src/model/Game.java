@@ -15,7 +15,7 @@ public class Game implements Serializable
   public Game(Publisher publisher,Category category,Date relseasedate)
   {
     this.category=new ArrayList<Category>();
-      this.category.add(category);
+    this.category.add(category);
     this.publisher=publisher;
     this.relseaseDate=relseasedate;
   }
@@ -51,6 +51,20 @@ public class Game implements Serializable
   public void addCategory(Category category)
   {
     this.category.add(category);
+  }
+
+  public boolean hasCategory(Category category1){
+    if(category == null)
+    {
+      return false;
+    }
+
+    for(int i = 0; i < category.size(); i++){
+      if(category.get(i).equals(category1)){
+        return true;
+      }
+    }
+    return false;
   }
 
   public String getDescription()

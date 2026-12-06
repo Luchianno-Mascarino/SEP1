@@ -1,34 +1,56 @@
 package model;
 
+import java.rmi.server.ExportException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import utils.MyFileHandler;
 
 public class GameLibraryManager
 {
   private String fileName;
 
-
-  private ArrayList<Game> games;
   private Random random = new Random();
+  private GameLibrary library;
 
   public GameLibraryManager(String fileName)
   {
-    games = new ArrayList<>();
     this.fileName = fileName;
+    this.library = loadLibrary();
   }
+
+  public GameLibrary getALlGames(){
+    return library;
+  }
+
+  public void saveGames(GameLibrary library){
+    try
+    {
+      MyFileHandler.writeToBinaryFile(fileName, library);
+    }
+    catch (Exception e)
+    {
+      e.printStackTrace();
+    }
+  }
+
   public void addGame(Game game)
   {
-    games.add(game);
+    library.addGame(game);
+    saveGames(library);
   }
-  public ArrayList<Game> getGames()
+
+
+  public List<Game> getGames()
   {
-    return new ArrayList<>(games);
+    return library.getAllGames();
   }
+
+
+
   public List<Game> getRecommendations(Category category) {
     List<Game> recommendations = new ArrayList<>();
-    GameLibrary library = getAllGames();
-    ArrayList<Game> unplayedGames = library.getUnplayedGames();
+    List<Game> unplayedGames = library.getUnplayedGames();
 
     if(category != null){
       for (int i = 0; i < unplayedGames.size(); i++){
@@ -37,12 +59,13 @@ public class GameLibraryManager
           recommendations.add(game);
         }
       }
+      return recommendations;
     }
 
-    return recommendations;
 
-    ArrayList<Game> playedGames = library.getPlayedGames();
-    ArrayList<Category> playedCategories = new ArrayList<>();
+
+    List<Game> playedGames = library.getPlayedGames();
+    List<Category> playedCategories = new ArrayList<>();
 
     for (int i = 0; i < playedGames.size(); i++) {
       ArrayList<Category> cats = playedGames.get(i).getCategories();
@@ -69,8 +92,8 @@ public class GameLibraryManager
 
   public Game getRandomGame(Category category)
   {
-    GameLibrary library = getAllGames();
-    ArrayList<Game> games;
+
+    List<Game> games = new ArrayList<>();
 
     if(category == null)
     {
@@ -94,6 +117,20 @@ public class GameLibraryManager
 
   public void removeGame(Game game)
   {
-    games.remove(game);
+    library.removeGame(game);
+    saveGames(library);
+  }
+
+
+  private GameLibrary loadLibrary()
+  {
+    try
+    {
+      return (GameLibrary) MyFileHandler.readFromBinaryFile(fileName);
+    }
+    catch (Exception e)
+    {
+      return new GameLibrary();
+    }
   }
 }
