@@ -4,6 +4,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+
+
 public class MyFileHandler
 {
    // Writes the given string to a file with the given file name
@@ -154,7 +156,7 @@ public class MyFileHandler
          }
       }
    }
-   
+
    // Writes the objects in the given array to a file with the given file name
    public static void writeArrayToBinaryFile(String fileName, Object[] objs) throws FileNotFoundException, IOException
    {
@@ -185,7 +187,7 @@ public class MyFileHandler
          }
       }
    }
-   
+
    // Reads the first object from the file with the given file name and returns it.
    // Whoever calls the method will need to cast it from type Object to its actual type
    public static Object readFromBinaryFile(String fileName) throws FileNotFoundException, IOException, ClassNotFoundException
@@ -202,7 +204,7 @@ public class MyFileHandler
          }
          catch (EOFException eof)
          {
-           //Done reading
+            //Done reading
          }
       }
       finally
@@ -222,7 +224,7 @@ public class MyFileHandler
 
       return obj;
    }
- 
+
    // Reads all objects from the file with the given file name and returns them as an Object[].
    // Whoever calls the method will need to cast the Objects to their actual type
    public static Object[] readArrayFromBinaryFile(String fileName) throws FileNotFoundException, IOException, ClassNotFoundException
@@ -242,7 +244,7 @@ public class MyFileHandler
             }
             catch (EOFException eof)
             {
-              //Done reading
+               //Done reading
                break;
             }
          }
@@ -264,4 +266,4 @@ public class MyFileHandler
 
       return objs.toArray();
    }
- }
+}

@@ -179,7 +179,10 @@ public class GameLibrary implements Serializable
       int minIndex = i;
       for (int j = i + 1; j < games.size(); j++)
       {
-        if (games.get(j).getRelseaseDate().isBefore(games.get(minIndex).getRelseaseDate()))
+        Date dateJ = games.get(j).getReleaseDate();
+        Date dateMin = games.get(minIndex).getReleaseDate();
+        // A game without a date is placed last
+        if (dateJ != null && (dateMin == null || dateJ.isBefore(dateMin)))
         {
           minIndex = j;
         }
@@ -200,13 +203,13 @@ public class GameLibrary implements Serializable
         String catJ = "";
         if (!games.get(j).getCategories().isEmpty())
         {
-          catJ = games.get(j).getCategories().get(0).getCategory();
+          catJ = games.get(j).getCategories().get(0).getName();
         }
 
         String catMin = "";
         if (!games.get(minIndex).getCategories().isEmpty())
         {
-          catMin = games.get(minIndex).getCategories().get(0).getCategory();
+          catMin = games.get(minIndex).getCategories().get(0).getName();
         }
 
         if (catJ.compareToIgnoreCase(catMin) < 0)

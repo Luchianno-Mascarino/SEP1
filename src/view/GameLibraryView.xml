@@ -34,6 +34,7 @@
             <Label text="Sort by" />
             <ComboBox fx:id="sortCriteriaBox" prefWidth="165.0" onAction="#handleSort" />
             <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="exportButton" text="Export to Website" onAction="#handleExport" />
             <Button fx:id="editSelectedButton" text="Edit Selected" onAction="#handleEditSelected" />
             <Button fx:id="removeButton" text="Remove" onAction="#handleRemoveGame" />
           </children>

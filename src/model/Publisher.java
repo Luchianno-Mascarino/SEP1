@@ -1,6 +1,8 @@
 package model;
 
-public class Publisher
+import java.io.Serializable;
+
+public class Publisher implements Serializable
 {
   private String name;
 
@@ -19,10 +21,18 @@ public class Publisher
 
     Publisher other = (Publisher)obj;
 
-    return name.equals(other.name);
+    return name != null && name.equals(other.name);
+  }
+
+  public int hashCode(){
+    if(name == null)
+      return 0;
+    return name.hashCode();
   }
 
   public String toString(){
+    if(name == null)
+      return "";
     return name;
   }
 

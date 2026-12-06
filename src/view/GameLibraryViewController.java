@@ -75,7 +75,7 @@ public class GameLibraryViewController
     publisherColumn.setCellValueFactory(cellData -> {
       if (cellData.getValue().getPublisher() != null)
       {
-        return new SimpleStringProperty(cellData.getValue().getPublisher().getPublisher());
+        return new SimpleStringProperty(cellData.getValue().getPublisher().getName());
       }
       return new SimpleStringProperty("");
     });
@@ -84,9 +84,9 @@ public class GameLibraryViewController
         new SimpleStringProperty(cellData.getValue().getCategoriesText()));
 
     releaseDateColumn.setCellValueFactory(cellData -> {
-      if (cellData.getValue().getRelseaseDate() != null)
+      if (cellData.getValue().getReleaseDate() != null)
       {
-        return new SimpleStringProperty(cellData.getValue().getRelseaseDate().toString());
+        return new SimpleStringProperty(cellData.getValue().getReleaseDate().toString());
       }
       return new SimpleStringProperty("");
     });
@@ -195,8 +195,8 @@ public class GameLibraryViewController
         boolean titleMatch = g.getTitle() != null
             && g.getTitle().toLowerCase().contains(lowerQuery);
         boolean publisherMatch = g.getPublisher() != null
-            && g.getPublisher().getPublisher() != null
-            && g.getPublisher().getPublisher().toLowerCase().contains(lowerQuery);
+            && g.getPublisher().getName() != null
+            && g.getPublisher().getName().toLowerCase().contains(lowerQuery);
 
         if (criteria.equals("Title") && titleMatch)
         {
@@ -243,6 +243,27 @@ public class GameLibraryViewController
     {
       applySorting();
       updateTableItems();
+    }
+  }
+
+  // Writes all games to the file the website reads (website/games-data.js)
+  @FXML
+  public void handleExport(ActionEvent e)
+  {
+    if (manager == null)
+    {
+      return;
+    }
+    if (manager.exportToWebsite())
+    {
+      showAlert(AlertType.INFORMATION, "Export Done",
+          manager.getGames().size() + " game(s) saved to " + GameLibraryManager.WEBSITE_FILE
+              + "\nOpen website/index.html in a browser to see them.");
+    }
+    else
+    {
+      showAlert(AlertType.ERROR, "Export Failed",
+          "Could not write " + GameLibraryManager.WEBSITE_FILE);
     }
   }
 
@@ -328,8 +349,8 @@ public class GameLibraryViewController
   {
     if (sortBy.equals("Release Date"))
     {
-      Date d1 = g1.getRelseaseDate();
-      Date d2 = g2.getRelseaseDate();
+      Date d1 = g1.getReleaseDate();
+      Date d2 = g2.getReleaseDate();
       if (d1 == null && d2 == null)
       {
         return 0;

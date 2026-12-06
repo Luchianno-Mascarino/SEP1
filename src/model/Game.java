@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class Game implements Serializable
 {
-  private String title;
+  private String title = "";
   private String description = "";
   private Date releaseDate;
   private Publisher publisher;
@@ -15,7 +15,10 @@ public class Game implements Serializable
   public Game(Publisher publisher,Category category,Date relseasedate)
   {
     this.category=new ArrayList<Category>();
+    if (category != null)
+    {
       this.category.add(category);
+    }
     this.publisher=publisher;
     this.releaseDate=relseasedate;
   }
@@ -29,6 +32,7 @@ public class Game implements Serializable
   public Game(String title)
   {
     this.title=title;
+    this.description="";
     releaseDate=null;
     publisher=null;
     this.category=new ArrayList<Category>();
@@ -40,7 +44,9 @@ public class Game implements Serializable
 
   public void setTitle(String title)
   {
-    this.title=title;
+    if (title == null)
+      this.title="";
+    else this.title=title;
   }
 
   public ArrayList<Category> getCategories()
@@ -72,13 +78,13 @@ public class Game implements Serializable
     StringBuilder sb = new StringBuilder();
     for (int i=0;i<category.size();i++)
     {
-      if (category.get(i) != null && category.get(i).getCategory() != null)
+      if (category.get(i) != null && category.get(i).getName() != null)
       {
         if (sb.length() > 0)
         {
           sb.append(", ");
         }
-        sb.append(category.get(i).getCategory());
+        sb.append(category.get(i).getName());
       }
     }
     return sb.toString();
@@ -92,9 +98,26 @@ public class Game implements Serializable
     return "Not played";
   }
 
-  public Date getRelseaseDate()
+  public Date getReleaseDate()
   {
     return releaseDate;
+  }
+
+  // True if this game has the given category
+  public boolean hasCategory(Category searchedCategory)
+  {
+    if (searchedCategory == null)
+    {
+      return false;
+    }
+    for (int i = 0; i < category.size(); i++)
+    {
+      if (searchedCategory.equals(category.get(i)))
+      {
+        return true;
+      }
+    }
+    return false;
   }
 
   public boolean isFavourite()
@@ -148,7 +171,7 @@ public class Game implements Serializable
 
   public String toString()
   {
-    if(title==null)
+    if(title==null || title.equals(""))
       return "Untitled";
     else return title;
   }

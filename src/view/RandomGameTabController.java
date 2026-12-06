@@ -18,19 +18,37 @@ public class RandomGameTabController
   @FXML private Label statusLabel;
   @FXML private TextArea descriptionArea;
 
-  private MainViewController main;
+  private MainGUI mainGUI;
   private GameLibraryManager manager;
 
-  public void init(MainViewController main, GameLibraryManager manager)
+  public void init(GameLibraryManager manager, MainGUI mainGUI)
   {
-    this.main = main;
+    this.mainGUI = mainGUI;
     this.manager = manager;
     descriptionArea.setEditable(false);
     descriptionArea.setWrapText(true);
     reset();
   }
 
+  // Updates the category list (called when the games change or the tab is opened).
+  // The chosen category and the shown game stay as they were if they still exist.
+  public void refreshCategories()
+  {
+    String oldChoice = categoryBox.getValue();
+    fillCategories();
+    if (oldChoice != null && categoryBox.getItems().contains(oldChoice))
+    {
+      categoryBox.setValue(oldChoice);
+    }
+  }
+
   public void reset()
+  {
+    fillCategories();
+    clearChosenGame();
+  }
+
+  private void fillCategories()
   {
     categoryBox.getItems().clear();
     categoryBox.getItems().add("All Categories");
@@ -39,8 +57,6 @@ public class RandomGameTabController
       categoryBox.getItems().add(category.getName());
     }
     categoryBox.getSelectionModel().selectFirst();
-
-    clearChosenGame();
   }
 
   @FXML
@@ -75,9 +91,23 @@ public class RandomGameTabController
   private void showGame(Game game)
   {
     titleLabel.setText(game.getTitle());
-    publisherLabel.setText(game.getPublisher().getName());
-    releaseDateLabel.setText(game.getReleaseDate().toString());
-    categoriesLabel.setText(game.getCategoriesAsText());
+    if (game.getPublisher() != null)
+    {
+      publisherLabel.setText(game.getPublisher().getName());
+    }
+    else
+    {
+      publisherLabel.setText("");
+    }
+    if (game.getReleaseDate() != null)
+    {
+      releaseDateLabel.setText(game.getReleaseDate().toString());
+    }
+    else
+    {
+      releaseDateLabel.setText("");
+    }
+    categoriesLabel.setText(game.getCategoriesText());
     statusLabel.setText(game.getStatus());
     descriptionArea.setText(game.getDescription());
   }

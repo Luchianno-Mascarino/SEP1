@@ -26,6 +26,7 @@ public class MainGUI
   private Label detailsDescriptionLabel;
   private GameLibraryManager manager;
 
+  private Tab libraryTab;
   private Tab editTab;
   private GameLibraryViewController libraryController;
   private GameViewController gameController;
@@ -52,7 +53,7 @@ public class MainGUI
     Parent libraryView = libraryLoader.load();
     libraryController = libraryLoader.getController();
     libraryController.init(manager, this);
-    Tab libraryTab = new Tab("My Library", libraryView);
+    libraryTab = new Tab("My Library", libraryView);
     libraryTab.setClosable(false);
 
     // Tab 2: Add / Edit Game (Alex)
@@ -141,11 +142,19 @@ public class MainGUI
    */
   public void switchToEditGame(Game game)
   {
+    tabPane.getSelectionModel().select(editTab);
     if (gameController != null && game != null)
     {
       gameController.setGameToEdit(game);
     }
-    tabPane.getSelectionModel().select(editTab);
+  }
+
+  /**
+   * Switches back to the My Library tab.
+   */
+  public void showLibraryTab()
+  {
+    tabPane.getSelectionModel().select(libraryTab);
   }
 
   /**
@@ -156,6 +165,10 @@ public class MainGUI
     if (libraryController != null)
     {
       libraryController.refreshTable();
+    }
+    if (gameController != null)
+    {
+      gameController.refresh();
     }
     if (randomController != null)
     {

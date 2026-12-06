@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Game Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>My Game Library</h1>
+    <p id="count"></p>
+  </header>
+
+  <main>
+    <!-- Search and filter -->
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search by title or publisher...">
+      <select id="categoryBox">
+        <option value="">All categories</option>
+      </select>
+    </div>
+
+    <!-- The games are put in here by script.js -->
+    <div id="gameList"></div>
+  </main>
+
+  <!-- games-data.js is made by the Java program. It must be loaded BEFORE script.js -->
+  <script src="games-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

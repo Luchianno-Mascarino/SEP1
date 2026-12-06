@@ -2,47 +2,55 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GameViewController">
-    <top>
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
-            <TextField fx:id="searchField" onKeyReleased="#onSearch" prefWidth="280" promptText="Search..." />
-            <Label text="Sort by" />
-            <ComboBox fx:id="sortBox" onAction="#onSortChanged" prefWidth="130" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button onAction="#onAdd" text="Add Game" />
-            <Button onAction="#onEditSelected" text="Edit Selected" />
-            <Button onAction="#onRemove" text="Remove" />
+<VBox spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.GameViewController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+
+    <Label fx:id="headingLabel" style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Add Game" />
+
+    <GridPane hgap="12.0" vgap="12.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+
+        <Label text="Title:" GridPane.rowIndex="0" />
+        <TextField fx:id="titleField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Publisher:" GridPane.rowIndex="1" />
+        <TextField fx:id="publisherField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Categories:" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+        <FlowPane fx:id="categoryPane" hgap="16.0" vgap="8.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Release date:" GridPane.rowIndex="3" />
+        <DatePicker fx:id="releaseDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Description:" GridPane.rowIndex="4" GridPane.valignment="TOP" />
+        <TextArea fx:id="descriptionArea" prefRowCount="4" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Status:" GridPane.rowIndex="5" />
+        <HBox spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <CheckBox fx:id="playedBox" text="Played" />
+            <CheckBox fx:id="favouriteBox" text="Favourite" />
         </HBox>
-    </top>
-    <center>
-        <TableView fx:id="gameTable" onKeyReleased="#onTableClicked" onMouseClicked="#onTableClicked">
-            <columns>
-                <TableColumn fx:id="titleCol" text="Title" />
-                <TableColumn fx:id="publisherCol" prefWidth="153.0" text="Publisher" />
-                <TableColumn fx:id="categoriesCol" prefWidth="195.0" text="Categories" />
-                <TableColumn fx:id="releaseCol" prefWidth="169.0" text="Release Date" />
-                <TableColumn fx:id="statusCol" prefWidth="169.0" text="Status" />
-            </columns>
-            <BorderPane.margin><Insets left="10" right="10" /></BorderPane.margin>
-        </TableView>
-    </center>
-    <bottom>
-        <VBox spacing="6">
-            <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
-            <Label text="Description" />
-            <TextArea fx:id="detailsArea" editable="false" prefRowCount="3" wrapText="true" />
-        </VBox>
-    </bottom>
-</BorderPane>
+    </GridPane>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Button fx:id="saveButton" onAction="#onSave" text="Add Game" />
+        <Button onAction="#onClear" text="Clear" />
+        <Label fx:id="messageLabel" />
+    </HBox>
+</VBox>

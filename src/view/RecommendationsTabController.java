@@ -13,7 +13,7 @@ import java.util.ArrayList;
 
 public class RecommendationsTabController {
 
-  private MainViewController main;
+  private MainGUI mainGUI;
   private GameLibraryManager manager;
 
   @FXML
@@ -22,10 +22,19 @@ public class RecommendationsTabController {
   @FXML
   private ListView<Game> recommendationList;
 
-  public void init(MainViewController main, GameLibraryManager manager) {
-    this.main = main;
+  public void init(GameLibraryManager manager, MainGUI mainGUI) {
+    this.mainGUI = mainGUI;
     this.manager = manager;
     reset();
+  }
+
+  // Updates the category list and clears the old recommendations (called when the tab is opened)
+  public void refreshGames() {
+    String oldChoice = categoryBox.getValue();
+    reset();
+    if (oldChoice != null && categoryBox.getItems().contains(oldChoice)) {
+      categoryBox.setValue(oldChoice);
+    }
   }
 
   public void reset() {
@@ -38,7 +47,7 @@ public class RecommendationsTabController {
     for (int i = 0; i < playedGames.size(); i++) {
       ArrayList<Category> cats = playedGames.get(i).getCategories();
       for (int j = 0; j < cats.size(); j++) {
-        String catName = cats.get(j).getName(); // Verifica si tu getter es getName() o getCategory()
+        String catName = cats.get(j).getName();
         if (!categoryBox.getItems().contains(catName)) {
           categoryBox.getItems().add(catName);
         }
