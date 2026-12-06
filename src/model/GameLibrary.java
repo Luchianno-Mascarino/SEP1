@@ -75,6 +75,26 @@ public class GameLibrary implements Serializable
     return allGames;
   }
 
+  public ArrayList<Category> getAllCategories()
+  {
+    ArrayList<Category> allCategories = new ArrayList<>();
+
+    for (int i = 0; i < games.size(); i++)
+    {
+      List<Category> gameCategories = games.get(i).getCategories();
+      for (int j = 0; j < gameCategories.size(); j++)
+      {
+        Category cat = gameCategories.get(j);
+        if (!allCategories.contains(cat))
+        {
+          allCategories.add(cat);
+        }
+      }
+    }
+
+    return allCategories;
+  }
+
   public ArrayList<Game> getPlayedGames(){
     ArrayList<Game> playedGames = new ArrayList<>();
     for(int i = 0; i < games.size(); i++){

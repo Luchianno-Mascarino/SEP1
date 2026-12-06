@@ -46,6 +46,10 @@ public class GameLibraryManager
     return library.getAllGames();
   }
 
+  public ArrayList<Category> getAllCategories(){
+    return library.getAllCategories();
+  }
+
 
 
   public List<Game> getRecommendations(Category category) {
