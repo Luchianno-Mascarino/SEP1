@@ -144,6 +144,23 @@ public class GameLibraryManager
     saveGames(library);
   }
 
+  public void updateGame(String oldTitle, Game game)
+  {
+    if (oldTitle == null || game == null)
+    {
+      return;
+    }
+
+    Game existingGame = library.getGameByTitle(oldTitle);
+
+    if (existingGame != null)
+    {
+      library.removeGame(existingGame);
+      library.addGame(game);
+      saveGames(library);
+    }
+  }
+
 
   private GameLibrary loadLibrary()
   {

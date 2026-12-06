@@ -194,6 +194,19 @@ public class GameLibrary implements Serializable
     }
   }
 
+  public Game getGameByTitle(String title){
+    if(title == null){
+      return null;
+    }
+
+    for(int i = 0; games.size(); i++){
+      if(games.get(i).getTitle().equals(title)){
+        return games.get(i);
+      }
+    }
+    return null;
+  }
+
 
 
 
