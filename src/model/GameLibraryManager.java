@@ -120,6 +120,23 @@ public class GameLibraryManager
 
   }
 
+  public ArrayList<Game> getSortedGames(String criteria){
+    if(criteria != null){
+      if(criteria.equals("Title"))
+      {
+        library.sortByTitle();
+      }
+      else if (criteria.equals("Release Date"))
+      {
+        library.sortByReleaseDate();
+      }
+      else if (criteria.equals("Category"))
+      {
+        library.sortByCategory();
+      }
+    }
+    return new ArrayList<>(library.getAllGames());
+  }
 
   public void removeGame(Game game)
   {
