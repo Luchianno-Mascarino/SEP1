@@ -30,8 +30,30 @@ public class Date
   }
   public void setDate(int day,int month,int year)
   {
-    this.day=day;
-    this.month=month;
-    this.year=year;
+    this.day = day;
+    this.month = month;
+    this.year = year;
+  }
+
+  public boolean isBefore(Date other){
+    if (year < other.year)
+    {
+      return true;
+    }else if(year > other.year) {
+      return false;
+    } else {
+      if (month < other.month){
+        return true;
+      }else if(month > other.month){
+        return false;
+      }else {
+        if(day < other.day){
+          return true;
+        }
+        else {
+          return false;
+        }
+      }
+    }
   }
 }
