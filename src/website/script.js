@@ -4,6 +4,8 @@ var searchBox = document.getElementById("searchBox");
 var categoryBox = document.getElementById("categoryBox");
 var gameList = document.getElementById("gameList");
 var count = document.getElementById("count");
+var sortBox = document.getElementById("sortBox");
+var resetFiltersBtn = document.getElementById("resetFiltersBtn");
 
 // Fills the category drop-down with every category that exists in the library
 function fillCategories() {
@@ -48,35 +50,52 @@ function safe(text) {
   return div.innerHTML;
 }
 
-// Draws the games that match the search and the category
+// Draws the games that match the search, category, and sort order
 function showGames() {
   var searchText = searchBox.value.trim().toLowerCase();
   var category = categoryBox.value;
-  var html = "";
-  var shown = 0;
+  var filtered = [];
 
   for (var i = 0; i < games.length; i++) {
     var game = games[i];
 
     if (gameMatches(game, searchText, category)) {
-      html += '<div class="game">';
-      html += "<h2>" + safe(game.title) + "</h2>";
-      if (game.publisher !== "") {
-        html += '<p><span class="label">Publisher:</span> ' + safe(game.publisher) + "</p>";
-      }
-      if (game.categories.length > 0) {
-        html += '<p><span class="label">Categories:</span> ' + safe(game.categories.join(", ")) + "</p>";
-      }
-      if (game.releaseDate !== "") {
-        html += '<p><span class="label">Release date:</span> ' + safe(game.releaseDate) + "</p>";
-      }
-      html += '<p><span class="status">' + safe(game.status) + "</span></p>";
-      if (game.description !== "") {
-        html += "<p>" + safe(game.description) + "</p>";
-      }
-      html += "</div>";
-      shown++;
+      filtered.push(game);
     }
+  }
+
+  var sortBy = sortBox ? sortBox.value : "default";
+  if (sortBy === "title") {
+    filtered.sort(function (a, b) {
+      return a.title.localeCompare(b.title);
+    });
+  } else if (sortBy === "publisher") {
+    filtered.sort(function (a, b) {
+      return a.publisher.localeCompare(b.publisher);
+    });
+  }
+
+  var html = "";
+  var shown = filtered.length;
+
+  for (var k = 0; k < filtered.length; k++) {
+    var item = filtered[k];
+    html += '<div class="game">';
+    html += "<h2>" + safe(item.title) + "</h2>";
+    if (item.publisher !== "") {
+      html += '<p><span class="label">Publisher:</span> ' + safe(item.publisher) + "</p>";
+    }
+    if (item.categories.length > 0) {
+      html += '<p><span class="label">Categories:</span> ' + safe(item.categories.join(", ")) + "</p>";
+    }
+    if (item.releaseDate !== "") {
+      html += '<p><span class="label">Release date:</span> ' + safe(item.releaseDate) + "</p>";
+    }
+    html += '<p><span class="status">' + safe(item.status) + "</span></p>";
+    if (item.description !== "") {
+      html += "<p>" + safe(item.description) + "</p>";
+    }
+    html += "</div>";
   }
 
   if (games.length === 0) {
@@ -89,8 +108,23 @@ function showGames() {
   count.textContent = shown + " of " + games.length + " games";
 }
 
+function resetCatalogFilters() {
+  searchBox.value = "";
+  categoryBox.value = "";
+  if (sortBox) {
+    sortBox.value = "default";
+  }
+  showGames();
+}
+
 // Run the code
 fillCategories();
 showGames();
 searchBox.addEventListener("input", showGames);
 categoryBox.addEventListener("change", showGames);
+if (sortBox) {
+  sortBox.addEventListener("change", showGames);
+}
+if (resetFiltersBtn) {
+  resetFiltersBtn.addEventListener("click", resetCatalogFilters);
+}
