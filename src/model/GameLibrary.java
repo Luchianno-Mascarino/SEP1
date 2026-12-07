@@ -3,13 +3,12 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Represents the user's collection of games in the Game Library System.
  *
  * @author Yordan
- * @version 1.0
+ * @version 1.1
  */
 public class GameLibrary implements Serializable
 {
@@ -58,24 +57,30 @@ public class GameLibrary implements Serializable
    *
    * @return the list of Game objects
    */
-
   public List<Game> getGames()
   {
     return games;
   }
 
-
-  public Game getGame(int index){
-    return games.get(index);
+  public Game getGame(int index)
+  {
+    if (index >= 0 && index < games.size())
+    {
+      return games.get(index);
+    }
+    return null;
   }
 
-  public int size(){
+  public int size()
+  {
     return games.size();
   }
 
-  public List<Game> getAllGames(){
-    List<Game> allGames = new ArrayList<>();
-    for(int i = 0; i < games.size(); i++){
+  public List<Game> getAllGames()
+  {
+    List<Game> allGames = new ArrayList<Game>();
+    for (int i = 0; i < games.size(); i++)
+    {
       allGames.add(games.get(i));
     }
     return allGames;
@@ -83,7 +88,7 @@ public class GameLibrary implements Serializable
 
   public ArrayList<Category> getAllCategories()
   {
-    ArrayList<Category> allCategories = new ArrayList<>();
+    ArrayList<Category> allCategories = new ArrayList<Category>();
 
     for (int i = 0; i < games.size(); i++)
     {
@@ -91,7 +96,7 @@ public class GameLibrary implements Serializable
       for (int j = 0; j < gameCategories.size(); j++)
       {
         Category cat = gameCategories.get(j);
-        if (!allCategories.contains(cat))
+        if (cat != null && !allCategories.contains(cat))
         {
           allCategories.add(cat);
         }
@@ -101,57 +106,97 @@ public class GameLibrary implements Serializable
     return allCategories;
   }
 
-  public ArrayList<Game> getPlayedGames(){
-    ArrayList<Game> playedGames = new ArrayList<>();
-    for(int i = 0; i < games.size(); i++){
-
-      if(games.get(i).isPlayed()){
+  public ArrayList<Game> getPlayedGames()
+  {
+    ArrayList<Game> playedGames = new ArrayList<Game>();
+    for (int i = 0; i < games.size(); i++)
+    {
+      if (games.get(i).isPlayed())
+      {
         playedGames.add(games.get(i));
       }
     }
     return playedGames;
   }
 
-  public ArrayList<Game> getUnplayedGames(){
-    ArrayList<Game> unplayedGames = new ArrayList<>();
-    for(int i = 0; i < games.size(); i++){
-
-      if(!games.get(i).isPlayed()){
+  public ArrayList<Game> getUnplayedGames()
+  {
+    ArrayList<Game> unplayedGames = new ArrayList<Game>();
+    for (int i = 0; i < games.size(); i++)
+    {
+      if (!games.get(i).isPlayed())
+      {
         unplayedGames.add(games.get(i));
       }
     }
     return unplayedGames;
   }
 
-
-  public ArrayList<Game> getGamesByCategory(Category category){
-    ArrayList<Game> gamesByCat = new ArrayList<>();
-    for(int i = 0; i< games.size();i++){
-
-      if(games.get(i).hasCategory(category)){
+  public ArrayList<Game> getGamesByCategory(Category category)
+  {
+    ArrayList<Game> gamesByCat = new ArrayList<Game>();
+    for (int i = 0; i < games.size(); i++)
+    {
+      if (games.get(i).hasCategory(category))
+      {
         gamesByCat.add(games.get(i));
       }
     }
     return gamesByCat;
   }
 
-  public ArrayList<Game> searchByTitle(String text){
-    ArrayList<Game> searchedGames = new ArrayList<>();
+  public ArrayList<Game> searchByTitle(String text)
+  {
+    ArrayList<Game> searchedGames = new ArrayList<Game>();
 
     if (text == null || text.isEmpty())
     {
-      return new ArrayList<>(games);
+      return new ArrayList<Game>(games);
     }
 
     String query = text.toLowerCase();
 
-    for(int i = 0; i < games.size(); i++){
-      String title = games.get(i).getTitle().toLowerCase();
-      if(title.contains(query)){
+    for (int i = 0; i < games.size(); i++)
+    {
+      String title = games.get(i).getTitle();
+      if (title != null && title.toLowerCase().contains(query))
+      {
         searchedGames.add(games.get(i));
       }
     }
     return searchedGames;
+  }
+
+  public ArrayList<Game> searchByTitleOrPublisher(String text)
+  {
+    ArrayList<Game> matchingGames = new ArrayList<Game>();
+
+    if (text == null || text.trim().isEmpty())
+    {
+      return new ArrayList<Game>(games);
+    }
+
+    String query = text.trim().toLowerCase();
+
+    for (int i = 0; i < games.size(); i++)
+    {
+      Game current = games.get(i);
+      String title = current.getTitle();
+      boolean titleMatches = title != null && title.toLowerCase().contains(query);
+
+      String publisherName = "";
+      if (current.getPublisher() != null && current.getPublisher().getName() != null)
+      {
+        publisherName = current.getPublisher().getName();
+      }
+      boolean publisherMatches = publisherName.toLowerCase().contains(query);
+
+      if (titleMatches || publisherMatches)
+      {
+        matchingGames.add(current);
+      }
+    }
+    return matchingGames;
   }
 
   public void sortByTitle()
@@ -161,7 +206,9 @@ public class GameLibrary implements Serializable
       int minIndex = i;
       for (int j = i + 1; j < games.size(); j++)
       {
-        if (games.get(j).getTitle().compareToIgnoreCase(games.get(minIndex).getTitle()) < 0)
+        String t1 = games.get(j).getTitle() != null ? games.get(j).getTitle() : "";
+        String t2 = games.get(minIndex).getTitle() != null ? games.get(minIndex).getTitle() : "";
+        if (t1.compareToIgnoreCase(t2) < 0)
         {
           minIndex = j;
         }
@@ -181,7 +228,6 @@ public class GameLibrary implements Serializable
       {
         Date dateJ = games.get(j).getReleaseDate();
         Date dateMin = games.get(minIndex).getReleaseDate();
-        // A game without a date is placed last
         if (dateJ != null && (dateMin == null || dateJ.isBefore(dateMin)))
         {
           minIndex = j;
@@ -201,13 +247,15 @@ public class GameLibrary implements Serializable
       for (int j = i + 1; j < games.size(); j++)
       {
         String catJ = "";
-        if (!games.get(j).getCategories().isEmpty())
+        if (!games.get(j).getCategories().isEmpty()
+            && games.get(j).getCategories().get(0).getName() != null)
         {
           catJ = games.get(j).getCategories().get(0).getName();
         }
 
         String catMin = "";
-        if (!games.get(minIndex).getCategories().isEmpty())
+        if (!games.get(minIndex).getCategories().isEmpty()
+            && games.get(minIndex).getCategories().get(0).getName() != null)
         {
           catMin = games.get(minIndex).getCategories().get(0).getName();
         }
@@ -223,22 +271,23 @@ public class GameLibrary implements Serializable
     }
   }
 
-  public Game getGameByTitle(String title){
-    if(title == null){
+  public Game getGameByTitle(String title)
+  {
+    if (title == null)
+    {
       return null;
     }
 
-    for(int i = 0; i < games.size(); i++){
-      if(games.get(i).getTitle().equals(title)){
+    for (int i = 0; i < games.size(); i++)
+    {
+      if (games.get(i).getTitle() != null
+          && games.get(i).getTitle().equalsIgnoreCase(title))
+      {
         return games.get(i);
       }
     }
     return null;
   }
-
-
-
-
 
   /**
    * Returns a string representation of all games in the library.
