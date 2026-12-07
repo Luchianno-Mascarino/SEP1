@@ -15,8 +15,6 @@ import model.GameLibraryManager;
 /**
  * Main GUI container with the four application tabs and shared Selected Game Details bar.
  *
- * @author Yordan
- * @version 1.1
  */
 public class MainGUI
 {
