@@ -7,8 +7,6 @@ import java.util.List;
 /**
  * Represents the user's collection of games in the Game Library System.
  *
- * @author Yordan
- * @version 1.1
  */
 public class GameLibrary implements Serializable
 {
