@@ -10,8 +10,6 @@ import model.GameLibraryManager;
  * Initializes the shared GameLibraryManager, loads the main window and CSS stylesheet,
  * and shows the primary Stage.
  *
- * @author Yordan
- * @version 1.0
  */
 public class StartGUI extends Application
 {
