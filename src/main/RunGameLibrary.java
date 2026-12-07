@@ -6,8 +6,6 @@ import view.StartGUI;
 /**
  * Entry point for launching the Game Library System desktop application.
  *
- * @author Yordan
- * @version 1.0
  */
 public class RunGameLibrary
 {
