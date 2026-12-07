@@ -39,6 +39,20 @@ main {
   border: none;
 }
 
+.controls button {
+  padding: 8px 14px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: none;
+  background-color: #34495a;
+  color: #e8eef2;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background-color: #2f6f9f;
+}
+
 .game {
   background-color: #24313b;
   border-left: 5px solid #2f6f9f;
