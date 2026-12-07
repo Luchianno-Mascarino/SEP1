@@ -419,3 +419,8 @@ public class GameLibraryViewController
     alert.showAndWait();
   }
 }
+
+    alert.setContentText(message);
+    alert.showAndWait();
+  }
+}
