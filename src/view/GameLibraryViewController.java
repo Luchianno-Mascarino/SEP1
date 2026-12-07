@@ -416,9 +416,9 @@ public class GameLibraryViewController
     alert.setContentText(message);
     alert.showAndWait();
   }
+
+
+
+
 }
 
-    alert.setContentText(message);
-    alert.showAndWait();
-  }
-}
