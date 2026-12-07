@@ -8,6 +8,12 @@ import model.Category;
 import model.Game;
 import model.GameLibraryManager;
 
+/**
+ * Controller for the Random Game tab:
+ * lets the user pick a random game from the library,
+ * either from all games or from one chosen category.
+ */
+
 public class RandomGameTabController
 {
   @FXML private ComboBox<String> categoryBox;
@@ -21,6 +27,13 @@ public class RandomGameTabController
   private MainGUI mainGUI;
   private GameLibraryManager manager;
 
+  /**
+   * Sets up the tab. Called once when the program starts.
+   *
+   * @param manager the manager used to get the games
+   * @param mainGUI the main window that holds all the tabs
+   */
+
   public void init(GameLibraryManager manager, MainGUI mainGUI)
   {
     this.mainGUI = mainGUI;
@@ -30,8 +43,10 @@ public class RandomGameTabController
     reset();
   }
 
-  // Updates the category list (called when the games change or the tab is opened).
-  // The chosen category and the shown game stay as they were if they still exist.
+  /**
+   * Updates the category list, for example after games were added or changed.
+   * The chosen category stays selected if it still exists.
+   */
   public void refreshCategories()
   {
     String oldChoice = categoryBox.getValue();
@@ -42,12 +57,18 @@ public class RandomGameTabController
     }
   }
 
+  /**
+   * Resets the tab: refills the category list and clears the shown game.
+   */
   public void reset()
   {
     fillCategories();
     clearChosenGame();
   }
 
+  /**
+   * Fills the category box with "All Categories" and every category in the library.
+   */
   private void fillCategories()
   {
     categoryBox.getItems().clear();
@@ -59,6 +80,12 @@ public class RandomGameTabController
     categoryBox.getSelectionModel().selectFirst();
   }
 
+
+  /**
+   * Called when the "Pick Random Game" button is pressed.
+   * Picks a random game from the chosen category and shows it,
+   * or shows a message if there are no games to pick from.
+   */
   @FXML
   public void pickRandomGamePressed()
   {
@@ -88,6 +115,12 @@ public class RandomGameTabController
     showGame(game);
   }
 
+
+  /**
+   * Shows the details of a game in the "Chosen Game" box.
+   *
+   * @param game the game to show
+   */
   private void showGame(Game game)
   {
     titleLabel.setText(game.getTitle());
@@ -112,6 +145,9 @@ public class RandomGameTabController
     descriptionArea.setText(game.getDescription());
   }
 
+  /**
+   * Clears all the details in the "Chosen Game" box.
+   */
   private void clearChosenGame()
   {
     titleLabel.setText("");

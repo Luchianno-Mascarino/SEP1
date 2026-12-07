@@ -114,6 +114,13 @@ public class GameLibraryManager
     return recommendations;
   }
 
+  /**
+   * Picks a random game from the library.
+   * If a category is given, the game is picked only from games in that category.
+   *
+   * @param category the category to pick from, or null to pick from all games
+   * @return a random game, or null if there are no games to pick from
+   */
 
   public Game getRandomGame(Category category)
   {
