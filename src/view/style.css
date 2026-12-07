@@ -1,94 +1,108 @@
-/* ===== Base dark theme ===== */
+/* ===== Base 80s retro dark theme ===== */
 .root, .tab-pane {
-    -fx-base: #1f2a33;
-    -fx-background: #1f2a33;
-    -fx-control-inner-background: #24313b;
-    -fx-control-inner-background-alt: #1f2b34;
-    -fx-accent: #2f6f9f;
-    -fx-focus-color: #3b8bc2;
+    -fx-base: #16162a;
+    -fx-background: #16162a;
+    -fx-control-inner-background: #22223b;
+    -fx-control-inner-background-alt: #1c1c34;
+    -fx-accent: #00e5ff;
+    -fx-focus-color: #00e5ff;
     -fx-faint-focus-color: transparent;
-    -fx-text-base-color: #e8eef2;
+    -fx-text-base-color: #f0f0f8;
     -fx-font-size: 14px;
 }
 
 /* ===== Tabs ===== */
 .tab-pane > .tab-header-area > .headers-region > .tab {
-    -fx-background-color: #2a3945;
+    -fx-background-color: #22223b;
+    -fx-border-color: #3a3a60;
     -fx-background-radius: 3 3 0 0;
 }
 .tab-pane > .tab-header-area > .headers-region > .tab:selected {
-    -fx-background-color: #34495a;
+    -fx-background-color: #2d2d52;
+    -fx-border-color: #00e5ff #00e5ff transparent #00e5ff;
 }
 .tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
-    -fx-text-fill: #e8eef2;
+    -fx-text-fill: #f0f0f8;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #00e5ff;
+    -fx-font-weight: bold;
 }
 
 /* ===== Controls ===== */
 .text-field, .text-area, .combo-box-base {
-    -fx-background-color: #24313b;
-    -fx-text-fill: #e8eef2;
-    -fx-prompt-text-fill: #7d8c98;
+    -fx-background-color: #22223b;
+    -fx-border-color: #3a3a60;
+    -fx-border-radius: 3;
+    -fx-text-fill: #f0f0f8;
+    -fx-prompt-text-fill: #9a9ab8;
 }
 .text-area .content {
-    -fx-background-color: #24313b;
+    -fx-background-color: #22223b;
 }
 .button {
-    -fx-background-color: #2a3945;
-    -fx-border-color: #3a4c5a;
+    -fx-background-color: #22223b;
+    -fx-border-color: #00e5ff;
     -fx-border-radius: 3;
     -fx-background-radius: 3;
-    -fx-text-fill: #e8eef2;
+    -fx-text-fill: #f0f0f8;
 }
-.button:hover   { -fx-background-color: #34495a; }
-.button:pressed { -fx-background-color: #2f6f9f; }
+.button:hover {
+    -fx-background-color: #2d2d52;
+    -fx-border-color: #ff4da6;
+}
+.button:pressed {
+    -fx-background-color: #ff4da6;
+    -fx-text-fill: #16162a;
+}
 
 /* ===== Table ===== */
 .table-view {
-    -fx-background-color: #24313b;
-    -fx-border-color: #3a4c5a;
+    -fx-background-color: #22223b;
+    -fx-border-color: #00e5ff;
 }
 .table-view .column-header-background {
-    -fx-background-color: #2a3945;
+    -fx-background-color: #1c1c34;
 }
 .table-view .column-header,
 .table-view .filler {
-    -fx-background-color: #2a3945;
-    -fx-border-color: #3a4c5a;
+    -fx-background-color: #1c1c34;
+    -fx-border-color: #3a3a60;
     -fx-border-width: 0 1 1 0;
 }
 .table-view .column-header .label {
-    -fx-text-fill: #e8eef2;
+    -fx-text-fill: #00e5ff;
     -fx-font-weight: bold;
 }
 .table-row-cell {
-    -fx-background-color: #24313b;
-    -fx-text-background-color: #e8eef2;
+    -fx-background-color: #22223b;
+    -fx-text-background-color: #f0f0f8;
 }
 .table-row-cell:odd {
-    -fx-background-color: #1f2b34;
+    -fx-background-color: #1c1c34;
 }
 .table-row-cell:selected {
-    -fx-background-color: #2f6f9f;
+    -fx-background-color: #007a99;
 }
 .table-cell {
-    -fx-text-fill: #e8eef2;
+    -fx-text-fill: #f0f0f8;
     -fx-alignment: CENTER_LEFT;
 }
 
 /* ===== Selected Game Details ===== */
 .details-panel {
-    -fx-background-color: #1a242c;
-    -fx-border-color: #3a4c5a transparent transparent transparent;
-    -fx-border-width: 1 0 0 0;
+    -fx-background-color: #121224;
+    -fx-border-color: #ff4da6 transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
 }
 .details-heading {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #e8eef2;
+    -fx-text-fill: #00e5ff;
 }
 .details-description {
     -fx-font-size: 13px;
-    -fx-text-fill: #c8d4dc;
+    -fx-text-fill: #d0d0e6;
 }
 
 /* ===== Status pills ===== */
@@ -96,6 +110,7 @@
     -fx-padding: 2 12 2 12;
     -fx-background-radius: 12;
     -fx-text-fill: white;
+    -fx-font-weight: bold;
 }
-.pill-available { -fx-background-color: #2e8b3d; }
-.pill-lent      { -fx-background-color: #d9941e; }
+.pill-available { -fx-background-color: #1f9d55; }
+.pill-lent      { -fx-background-color: #d97706; }
