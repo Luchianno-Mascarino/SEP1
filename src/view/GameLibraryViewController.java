@@ -24,8 +24,6 @@ import model.GameLibraryManager;
  * Controller for the My Library tab: displaying, searching, sorting,
  * editing, and removing games, plus updating selected game details.
  *
- * @author Yordan
- * @version 1.0
  */
 public class GameLibraryViewController
 {
