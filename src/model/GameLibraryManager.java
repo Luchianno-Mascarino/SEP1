@@ -15,7 +15,7 @@ public class GameLibraryManager
   // The file where the library is saved between runs
   public static final String DEFAULT_FILE = "games.bin";
   // The file the website reads its games from
-  public static final String WEBSITE_FILE = "website/games-data.js";
+  public static final String WEBSITE_FILE = "src/website/games.json";
 
   private String fileName;
 
@@ -234,6 +234,7 @@ public class GameLibraryManager
     try
     {
       File folder = new File(WEBSITE_FILE).getParentFile();
+
       if (folder != null && !folder.exists())
       {
         folder.mkdirs();
@@ -252,8 +253,7 @@ public class GameLibraryManager
   private String createWebsiteText()
   {
     List<Game> games = library.getAllGames();
-    String text = "// This file is made by the Java program. Do not edit it by hand.\n";
-    text += "const games = [\n";
+    String text = "[\n";
 
     for (int i = 0; i < games.size(); i++)
     {
@@ -271,7 +271,6 @@ public class GameLibraryManager
         date = game.getReleaseDate().toString();
       }
 
-      // ["RPG", "Adventure"]
       String categories = "[";
       ArrayList<Category> cats = game.getCategories();
       for (int j = 0; j < cats.size(); j++)
@@ -285,12 +284,12 @@ public class GameLibraryManager
       categories += "]";
 
       text += "  {\n";
-      text += "    title: \"" + clean(game.getTitle()) + "\",\n";
-      text += "    publisher: \"" + clean(publisher) + "\",\n";
-      text += "    categories: " + categories + ",\n";
-      text += "    releaseDate: \"" + clean(date) + "\",\n";
-      text += "    status: \"" + clean(game.getStatus()) + "\",\n";
-      text += "    description: \"" + clean(game.getDescription()) + "\"\n";
+      text += "    \"title\": \"" + clean(game.getTitle()) + "\",\n";
+      text += "    \"publisher\": \"" + clean(publisher) + "\",\n";
+      text += "    \"categories\": " + categories + ",\n";
+      text += "    \"releaseDate\": \"" + clean(date) + "\",\n";
+      text += "    \"status\": \"" + clean(game.getStatus()) + "\",\n";
+      text += "    \"description\": \"" + clean(game.getDescription()) + "\"\n";
       text += "  }";
       if (i < games.size() - 1)
       {
@@ -299,7 +298,7 @@ public class GameLibraryManager
       text += "\n";
     }
 
-    text += "];";
+    text += "]";
     return text;
   }
 

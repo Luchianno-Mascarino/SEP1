@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Library System — Catalog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">GAME LIBRARY</a>
+        <button id="menu-btn" class="menu-btn">Menu</button>
+        <nav id="nav-links" class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="domain.html">Domain</a>
+            <a href="catalog.html" class="active">Catalog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <h2>Game Catalog</h2>
+    <p class="subtitle">Collection items loaded from <code>games.json</code> exported by the JavaFX app.</p>
+
+    <div class="filter-bar">
+        <input type="text" id="search-input" placeholder="Search by title or publisher...">
+        <select id="category-select">
+            <option value="ALL">All Categories</option>
+            <option value="Action">Action</option>
+            <option value="Shooter">Shooter</option>
+            <option value="RPG">RPG</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Indie">Indie</option>
+        </select>
+    </div>
+
+    <div id="catalog-grid" class="three-grid"></div>
+</main>
+
+<footer class="footer">
+    <p>SEP1 Game Library System &copy; 2026 — VIA University College</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -2,38 +2,104 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Game Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Library System — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
-    <h1>My Game Library</h1>
-    <p id="count"></p>
-  </header>
+<header class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">GAME LIBRARY</a>
+    <button id="menu-btn" class="menu-btn">Menu</button>
+    <nav id="nav-links" class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="domain.html">Domain</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <main>
-    <!-- Search, filter, sort, and reset -->
-    <div class="controls">
-      <input type="text" id="searchBox" placeholder="Search by title or publisher...">
-      <select id="categoryBox">
-        <option value="">All categories</option>
-      </select>
-      <select id="sortBox">
-        <option value="default">Sort: Default</option>
-        <option value="title">Title (A–Z)</option>
-        <option value="publisher">Publisher (A–Z)</option>
-      </select>
-      <button type="button" id="resetFiltersBtn">Reset</button>
+<main class="container">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">SEP1 PROJECT — VIA UNIVERSITY COLLEGE</span>
+      <h1>Game Library System</h1>
+      <p>
+        A desktop and web collection manager built to organize personal video game libraries,
+        track lent titles, and decide what to play next.
+      </p>
+      <a href="catalog.html" class="btn">Browse Catalog</a>
     </div>
 
-    <!-- The games are put in here by script.js -->
-    <div id="gameList"></div>
-  </main>
+    <div class="hero-image">
+      <div class="app-window">
+        <div class="app-titlebar">Game Library System — JavaFX App</div>
+        <div class="app-tabs">
+          <span class="app-tab active">My Library</span>
+          <span class="app-tab">Add / Edit Game</span>
+          <span class="app-tab">Random Game</span>
+          <span class="app-tab">Recommendations</span>
+        </div>
+        <div class="app-body">
+          <table class="app-table">
+            <thead>
+            <tr>
+              <th>Title</th>
+              <th>Publisher</th>
+              <th>Categories</th>
+              <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>COD</td>
+              <td>Activision</td>
+              <td>Shooter</td>
+              <td><span class="pill-green">Played</span></td>
+            </tr>
+            <tr>
+              <td>God of war</td>
+              <td>idk</td>
+              <td>Action</td>
+              <td><span class="pill-green">Not played</span></td>
+            </tr>
+            </tbody>
+          </table>
+          <div class="app-footer">
+            <strong>Selected Game Details</strong><br>
+            Select a game to view its description.
+          </div>
+        </div>
+      </div>
+      <p class="caption">Preview of our JavaFX desktop application.</p>
+    </div>
+  </section>
 
-  <!-- games-data.js is made by the Java program. It must be loaded BEFORE script.js -->
-  <script src="games-data.js"></script>
-  <script src="script.js"></script>
+  <section class="stats-grid">
+    <div class="card stat-card">
+      <span id="stat-total" class="stat-number">0</span>
+      <span class="stat-label">Total Games</span>
+    </div>
+    <div class="card stat-card">
+      <span id="stat-available" class="stat-number">0</span>
+      <span class="stat-label">Available</span>
+    </div>
+    <div class="card stat-card">
+      <span id="stat-played" class="stat-number">0</span>
+      <span class="stat-label">Played</span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>SEP1 Game Library System &copy; 2026 — VIA University College</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
