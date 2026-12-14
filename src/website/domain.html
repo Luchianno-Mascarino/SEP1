@@ -1,80 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Library System — Domain</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Library System — Domain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="navbar">
-    <div class="nav-container">
-        <a href="index.html" class="logo">GAME LIBRARY</a>
-        <button id="menu-btn" class="menu-btn">Menu</button>
-        <nav id="nav-links" class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="domain.html" class="active">Domain</a>
-            <a href="catalog.html">Catalog</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+  <header class="top-bar">
+    <div class="nav-box">
+      <a href="index.html" class="logo">GAME LIBRARY</a>
+      <button id="menu-btn" class="menu-btn">Menu</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="domain.html" class="active">Domain</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
-</header>
+  </header>
 
-<main class="container">
+  <main class="main-content">
     <h2>About the Domain</h2>
     <p class="subtitle">Understanding the collection, its users, and how the Java app connects to the web.</p>
 
-    <div class="three-grid">
-        <div class="card">
-            <h3>What is Collected?</h3>
-            <p>
-                Video games owned by a player across digital or physical platforms. Each entry stores the title,
-                publisher, release date, categories, description, and whether the game is played or lent out.
-            </p>
-        </div>
-        <div class="card">
-            <h3>Who Are the Users?</h3>
-            <p>
-                Gamers who want a clean overview of their personal backlog, want to keep track of games shared
-                with friends, and need quick help picking their next game to play.
-            </p>
-        </div>
-        <div class="card">
-            <h3>Why Is It Valuable?</h3>
-            <p>
-                It prevents buying duplicate titles, avoids forgetting which friend borrowed a game, and turns
-                an overwhelming backlog into simple category-based recommendations.
-            </p>
-        </div>
+    <div class="cards-list">
+      <div class="box">
+        <h3>What is Collected?</h3>
+        <p>
+          Video games owned by a player across digital or physical platforms. Each entry stores the title,
+          publisher, release date, categories, description, and whether the game is played or lent out.
+        </p>
+      </div>
+      <div class="box">
+        <h3>Who Are the Users?</h3>
+        <p>
+          Gamers who want a clean overview of their personal backlog, want to keep track of games shared
+          with friends, and need quick help picking their next game to play.
+        </p>
+      </div>
+      <div class="box">
+        <h3>Why Is It Valuable?</h3>
+        <p>
+          It prevents buying duplicate titles, avoids forgetting which friend borrowed a game, and turns
+          an overwhelming backlog into simple category-based recommendations.
+        </p>
+      </div>
     </div>
 
-    <div class="card workflow-box">
-        <h3>How It Works</h3>
-        <div class="three-grid">
-            <div class="step">
-                <strong>1. JavaFX App</strong>
-                <p>Add, edit, sort, or mark games as played or lent out in the desktop application.</p>
-            </div>
-            <div class="step">
-                <strong>2. JSON Export</strong>
-                <p>When saving changes, Java writes the updated list directly to <code>games.json</code>.</p>
-            </div>
-            <div class="step">
-                <strong>3. Web Catalog</strong>
-                <p>JavaScript uses <code>fetch()</code> to load <code>games.json</code> and display the collection online.</p>
-            </div>
+    <div class="box steps-section">
+      <h3>How It Works</h3>
+      <div class="cards-list">
+        <div class="step-box">
+          <strong>1. JavaFX App</strong>
+          <p>Add, edit, sort, or mark games as played or lent out in the desktop application.</p>
         </div>
+        <div class="step-box">
+          <strong>2. JSON Export</strong>
+          <p>When saving changes, Java writes the updated list directly to <code>games.json</code>.</p>
+        </div>
+        <div class="step-box">
+          <strong>3. Web Catalog</strong>
+          <p>JavaScript uses <code>fetch()</code> to load <code>games.json</code> and display the collection online.</p>
+        </div>
+      </div>
     </div>
-</main>
+  </main>
 
-<footer class="footer">
+  <footer class="bottom-bar">
     <p>SEP1 Game Library System &copy; 2026 — VIA University College</p>
-</footer>
+  </footer>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

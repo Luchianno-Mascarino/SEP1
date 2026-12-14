@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Baldur",
+    "publisher": "1",
+    "categories": ["Action"],
+    "releaseDate": "18/12/2026",
+    "status": "Played",
+    "description": "aaaaaaaaaaa"
+  },
+  {
+    "title": "witcher",
+    "publisher": "2",
+    "categories": ["RPG"],
+    "releaseDate": "23/12/2026",
+    "status": "Not played",
+    "description": "aaaaaaaaaaaaaaaa"
+  },
+  {
+    "title": "gtavi",
+    "publisher": "rockstar",
+    "categories": ["Action", "Adventure"],
+    "releaseDate": "24/12/2026",
+    "status": "Not played",
+    "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "title": "COD",
+    "publisher": "ASctivision",
+    "categories": ["Strategy"],
+    "releaseDate": "11/11/2026",
+    "status": "Not played",
+    "description": ""
+  },
+  {
+    "title": "Final fantasy",
+    "publisher": "",
+    "categories": ["RPG"],
+    "releaseDate": "2/12/2026",
+    "status": "Played",
+    "description": "asdasdasd"
+  },
+  {
+    "title": "Zelda",
+    "publisher": "nintendo",
+    "categories": ["Adventure", "RPG"],
+    "releaseDate": "26/11/2026",
+    "status": "Not played",
+    "description": "good game"
+  },
+  {
+    "title": "B4B",
+    "publisher": "NN",
+    "categories": ["Action", "Shooter", "Horror"],
+    "releaseDate": "20/12/2024",
+    "status": "Played",
+    "description": "b4B"
+  },
+  {
+    "title": "Crash bandicoot",
+    "publisher": "Dog",
+    "categories": ["Adventure", "Simulation"],
+    "releaseDate": "30/12/2026",
+    "status": "Played",
+    "description": ""
+  }
+]

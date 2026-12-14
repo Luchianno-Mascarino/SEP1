@@ -11,95 +11,95 @@
 </head>
 <body>
 
-<header class="navbar">
-  <div class="nav-container">
-    <a href="index.html" class="logo">GAME LIBRARY</a>
-    <button id="menu-btn" class="menu-btn">Menu</button>
-    <nav id="nav-links" class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="domain.html">Domain</a>
-      <a href="catalog.html">Catalog</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main class="container">
-  <section class="hero">
-    <div class="hero-text">
-      <span class="badge">SEP1 PROJECT — VIA UNIVERSITY COLLEGE</span>
-      <h1>Game Library System</h1>
-      <p>
-        A desktop and web collection manager built to organize personal video game libraries,
-        track lent titles, and decide what to play next.
-      </p>
-      <a href="catalog.html" class="btn">Browse Catalog</a>
+  <header class="top-bar">
+    <div class="nav-box">
+      <a href="index.html" class="logo">GAME LIBRARY</a>
+      <button id="menu-btn" class="menu-btn">Menu</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="domain.html">Domain</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="hero-image">
-      <div class="app-window">
-        <div class="app-titlebar">Game Library System — JavaFX App</div>
-        <div class="app-tabs">
-          <span class="app-tab active">My Library</span>
-          <span class="app-tab">Add / Edit Game</span>
-          <span class="app-tab">Random Game</span>
-          <span class="app-tab">Recommendations</span>
-        </div>
-        <div class="app-body">
-          <table class="app-table">
-            <thead>
-            <tr>
-              <th>Title</th>
-              <th>Publisher</th>
-              <th>Categories</th>
-              <th>Status</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-              <td>COD</td>
-              <td>Activision</td>
-              <td>Shooter</td>
-              <td><span class="pill-green">Played</span></td>
-            </tr>
-            <tr>
-              <td>God of war</td>
-              <td>idk</td>
-              <td>Action</td>
-              <td><span class="pill-green">Not played</span></td>
-            </tr>
-            </tbody>
-          </table>
-          <div class="app-footer">
-            <strong>Selected Game Details</strong><br>
-            Select a game to view its description.
+  <main class="main-content">
+    <section class="intro">
+      <div class="intro-text">
+        <span class="project-tag">SEP1 PROJECT — VIA UNIVERSITY COLLEGE</span>
+        <h1>Game Library System</h1>
+        <p>
+          A desktop and web collection manager built to organize personal video game libraries,
+          track lent titles, and decide what to play next.
+        </p>
+        <a href="catalog.html" class="button">Browse Catalog</a>
+      </div>
+
+      <div class="intro-preview">
+        <div class="app-window">
+          <div class="app-titlebar">Game Library System — JavaFX App</div>
+          <div class="app-tabs">
+            <span class="app-tab active">My Library</span>
+            <span class="app-tab">Add / Edit Game</span>
+            <span class="app-tab">Random Game</span>
+            <span class="app-tab">Recommendations</span>
+          </div>
+          <div class="app-body">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Publisher</th>
+                  <th>Categories</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>COD</td>
+                  <td>Activision</td>
+                  <td>Shooter</td>
+                  <td><span class="green-pill">Played</span></td>
+                </tr>
+                <tr>
+                  <td>God of war</td>
+                  <td>idk</td>
+                  <td>Action</td>
+                  <td><span class="green-pill">Not played</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="app-footer">
+              <strong>Selected Game Details</strong><br>
+              Select a game to view its description.
+            </div>
           </div>
         </div>
+        <p class="caption">Preview of our JavaFX desktop application.</p>
       </div>
-      <p class="caption">Preview of our JavaFX desktop application.</p>
-    </div>
-  </section>
+    </section>
 
-  <section class="stats-grid">
-    <div class="card stat-card">
-      <span id="stat-total" class="stat-number">0</span>
-      <span class="stat-label">Total Games</span>
-    </div>
-    <div class="card stat-card">
-      <span id="stat-available" class="stat-number">0</span>
-      <span class="stat-label">Available</span>
-    </div>
-    <div class="card stat-card">
-      <span id="stat-played" class="stat-number">0</span>
-      <span class="stat-label">Played</span>
-    </div>
-  </section>
-</main>
+    <section class="stats-list">
+      <div class="box stat-box">
+        <span id="stat-total" class="big-number">0</span>
+        <span class="stat-text">Total Games</span>
+      </div>
+      <div class="box stat-box">
+        <span id="stat-available" class="big-number">0</span>
+        <span class="stat-text">Available</span>
+      </div>
+      <div class="box stat-box">
+        <span id="stat-played" class="big-number">0</span>
+        <span class="stat-text">Played</span>
+      </div>
+    </section>
+  </main>
 
-<footer class="footer">
-  <p>SEP1 Game Library System &copy; 2026 — VIA University College</p>
-</footer>
+  <footer class="bottom-bar">
+    <p>SEP1 Game Library System &copy; 2026 — VIA University College</p>
+  </footer>
 
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
