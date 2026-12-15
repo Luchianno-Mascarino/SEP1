@@ -5,15 +5,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents the user's collection of games in the Game Library System.
+ * A class containing a list of Game objects with methods to search, filter and sort them.
  *
+ * @author Group 5
+ * @version 1.0
  */
 public class GameLibrary implements Serializable
 {
   private List<Game> games;
 
   /**
-   * No-argument constructor initializing an empty game collection.
+   * No-argument constructor that creates an empty game library.
    */
   public GameLibrary()
   {
@@ -21,9 +23,9 @@ public class GameLibrary implements Serializable
   }
 
   /**
-   * Adds a game to the library if it is not null and not already present.
+   * Adds a game to the library if it is not already in the list.
    *
-   * @param game the game to add
+   * @param game the game to add to the list
    */
   public void addGame(Game game)
   {
@@ -40,7 +42,7 @@ public class GameLibrary implements Serializable
   /**
    * Removes a game from the library.
    *
-   * @param game the game to remove
+   * @param game the game to remove from the list
    */
   public void removeGame(Game game)
   {
@@ -51,7 +53,7 @@ public class GameLibrary implements Serializable
   }
 
   /**
-   * Gets the list of games currently in the library.
+   * Gets the list of games in the library.
    *
    * @return the list of Game objects
    */
@@ -60,6 +62,12 @@ public class GameLibrary implements Serializable
     return games;
   }
 
+  /**
+   * Gets a Game object from the given position in the list.
+   *
+   * @param index the position in the list
+   * @return the Game at index if it exists, else null
+   */
   public Game getGame(int index)
   {
     if (index >= 0 && index < games.size())
@@ -69,11 +77,21 @@ public class GameLibrary implements Serializable
     return null;
   }
 
+  /**
+   * Gets how many games are in the library.
+   *
+   * @return the number of games in the list
+   */
   public int size()
   {
     return games.size();
   }
 
+  /**
+   * Gets a new list containing all games in the library.
+   *
+   * @return a list with all Game objects
+   */
   public List<Game> getAllGames()
   {
     List<Game> allGames = new ArrayList<Game>();
@@ -84,6 +102,11 @@ public class GameLibrary implements Serializable
     return allGames;
   }
 
+  /**
+   * Gets all categories from the games in the library without duplicates.
+   *
+   * @return an ArrayList of categories
+   */
   public ArrayList<Category> getAllCategories()
   {
     ArrayList<Category> allCategories = new ArrayList<Category>();
@@ -104,6 +127,11 @@ public class GameLibrary implements Serializable
     return allCategories;
   }
 
+  /**
+   * Gets all games marked as played.
+   *
+   * @return an ArrayList of played games
+   */
   public ArrayList<Game> getPlayedGames()
   {
     ArrayList<Game> playedGames = new ArrayList<Game>();
@@ -117,6 +145,11 @@ public class GameLibrary implements Serializable
     return playedGames;
   }
 
+  /**
+   * Gets all games that are not marked as played.
+   *
+   * @return an ArrayList of unplayed games
+   */
   public ArrayList<Game> getUnplayedGames()
   {
     ArrayList<Game> unplayedGames = new ArrayList<Game>();
@@ -130,6 +163,12 @@ public class GameLibrary implements Serializable
     return unplayedGames;
   }
 
+  /**
+   * Gets all games that have the given category.
+   *
+   * @param category the category to look for
+   * @return an ArrayList of games in that category
+   */
   public ArrayList<Game> getGamesByCategory(Category category)
   {
     ArrayList<Game> gamesByCat = new ArrayList<Game>();
@@ -143,6 +182,12 @@ public class GameLibrary implements Serializable
     return gamesByCat;
   }
 
+  /**
+   * Searches for games whose title contains the given text.
+   *
+   * @param text the text to search for
+   * @return an ArrayList of matching games, or all games if text is empty
+   */
   public ArrayList<Game> searchByTitle(String text)
   {
     ArrayList<Game> searchedGames = new ArrayList<Game>();
@@ -165,6 +210,12 @@ public class GameLibrary implements Serializable
     return searchedGames;
   }
 
+  /**
+   * Searches for games where the title or publisher contains the given text.
+   *
+   * @param text the text to search for
+   * @return an ArrayList of matching games, or all games if text is empty
+   */
   public ArrayList<Game> searchByTitleOrPublisher(String text)
   {
     ArrayList<Game> matchingGames = new ArrayList<Game>();
@@ -197,6 +248,9 @@ public class GameLibrary implements Serializable
     return matchingGames;
   }
 
+  /**
+   * Sorts the games by title from A to Z.
+   */
   public void sortByTitle()
   {
     for (int i = 0; i < games.size() - 1; i++)
@@ -217,6 +271,9 @@ public class GameLibrary implements Serializable
     }
   }
 
+  /**
+   * Sorts the games by release date from oldest to newest.
+   */
   public void sortByReleaseDate()
   {
     for (int i = 0; i < games.size() - 1; i++)
@@ -237,6 +294,9 @@ public class GameLibrary implements Serializable
     }
   }
 
+  /**
+   * Sorts the games by their first category from A to Z.
+   */
   public void sortByCategory()
   {
     for (int i = 0; i < games.size() - 1; i++)
@@ -269,6 +329,12 @@ public class GameLibrary implements Serializable
     }
   }
 
+  /**
+   * Gets the first game with the given title.
+   *
+   * @param title the title of the game to find
+   * @return the matching Game object if found, else null
+   */
   public Game getGameByTitle(String title)
   {
     if (title == null)
@@ -288,9 +354,9 @@ public class GameLibrary implements Serializable
   }
 
   /**
-   * Returns a string representation of all games in the library.
+   * Gets a String representation of the GameLibrary.
    *
-   * @return formatted string containing every game in the collection
+   * @return a String with all games in the list, one on each line
    */
   @Override
   public String toString()
@@ -304,10 +370,10 @@ public class GameLibrary implements Serializable
   }
 
   /**
-   * Compares this GameLibrary with another object for equality.
+   * Checks if this GameLibrary is equal to another object.
    *
    * @param obj the object to compare with
-   * @return true if both objects are GameLibrary instances with equal game lists
+   * @return true if obj is a GameLibrary with the same games, else false
    */
   @Override
   public boolean equals(Object obj)

@@ -4,17 +4,33 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-
-
+/**
+ * A class with helper methods for reading and writing text files and binary files.
+ *
+ * @author Group 5
+ * @version 1.0
+ */
 public class MyFileHandler
 {
-   // Writes the given string to a file with the given file name
+   /**
+    * Writes a String to a text file and overwrites existing content.
+    *
+    * @param fileName the name of the file
+    * @param str the String to write
+    * @throws FileNotFoundException if the file cannot be opened or created
+    */
    public static void writeToTextFile(String fileName, String str) throws FileNotFoundException
    {
       writeText(fileName, str, false);
    }
 
-   // Appends the given string to a file with the given file name
+   /**
+    * Appends a String to the end of a text file.
+    *
+    * @param fileName the name of the file
+    * @param str the String to append
+    * @throws FileNotFoundException if the file cannot be opened or created
+    */
    public static void appendToTextFile(String fileName, String str) throws FileNotFoundException
    {
       writeText(fileName, str, true);
@@ -41,13 +57,25 @@ public class MyFileHandler
       }
    }
 
-   // Writes the strings in the given array to a file with the given file name
+   /**
+    * Writes all Strings in an array to a text file, one on each line.
+    *
+    * @param fileName the name of the file
+    * @param strs the array of Strings to write
+    * @throws FileNotFoundException if the file cannot be opened or created
+    */
    public static void writeArrayToTextFile(String fileName, String[] strs) throws FileNotFoundException
    {
       writeText(fileName, strs, false);
    }
 
-   // Appends the strings in the given array to a file with the given file name
+   /**
+    * Appends all Strings in an array to a text file, one on each line.
+    *
+    * @param fileName the name of the file
+    * @param strs the array of Strings to append
+    * @throws FileNotFoundException if the file cannot be opened or created
+    */
    public static void appendArrayToTextFile(String fileName, String[] strs) throws FileNotFoundException
    {
       writeText(fileName, strs, true);
@@ -78,7 +106,13 @@ public class MyFileHandler
       }
    }
 
-   // Reads the first line from the file with the given file name and returns it as a String
+   /**
+    * Reads the first line from a text file.
+    *
+    * @param fileName the name of the file
+    * @return the first line as a String
+    * @throws FileNotFoundException if the file is not found
+    */
    public String readFromTextFile(String fileName) throws FileNotFoundException
    {
       Scanner readFromFile = null;
@@ -100,7 +134,13 @@ public class MyFileHandler
       return str;
    }
 
-   // Reads all lines from the file with the given file name and returns them as a String[]
+   /**
+    * Reads all lines from a text file.
+    *
+    * @param fileName the name of the file
+    * @return a String array containing all lines from the file
+    * @throws FileNotFoundException if the file is not found
+    */
    public static String[] readArrayFromTextFile(String fileName) throws FileNotFoundException
    {
       Scanner readFromFile = null;
@@ -128,8 +168,14 @@ public class MyFileHandler
       return strs.toArray(strsArray);
    }
 
-
-   // Writes the given object to a file with the given file name
+   /**
+    * Writes an object to a binary file.
+    *
+    * @param fileName the name of the file
+    * @param obj the object to write
+    * @throws FileNotFoundException if the file cannot be opened or created
+    * @throws IOException if an error occurs while writing to the file
+    */
    public static void writeToBinaryFile(String fileName, Object obj) throws FileNotFoundException, IOException
    {
       ObjectOutputStream writeToFile = null;
@@ -157,7 +203,14 @@ public class MyFileHandler
       }
    }
 
-   // Writes the objects in the given array to a file with the given file name
+   /**
+    * Writes all objects in an array to a binary file.
+    *
+    * @param fileName the name of the file
+    * @param objs the array of objects to write
+    * @throws FileNotFoundException if the file cannot be opened or created
+    * @throws IOException if an error occurs while writing to the file
+    */
    public static void writeArrayToBinaryFile(String fileName, Object[] objs) throws FileNotFoundException, IOException
    {
       ObjectOutputStream writeToFile = null;
@@ -188,8 +241,15 @@ public class MyFileHandler
       }
    }
 
-   // Reads the first object from the file with the given file name and returns it.
-   // Whoever calls the method will need to cast it from type Object to its actual type
+   /**
+    * Reads the first object from a binary file.
+    *
+    * @param fileName the name of the file
+    * @return the object read from the file, or null if the file is empty
+    * @throws FileNotFoundException if the file is not found
+    * @throws IOException if an error occurs while reading the file
+    * @throws ClassNotFoundException if the object's class cannot be found
+    */
    public static Object readFromBinaryFile(String fileName) throws FileNotFoundException, IOException, ClassNotFoundException
    {
       Object obj = null;
@@ -225,8 +285,15 @@ public class MyFileHandler
       return obj;
    }
 
-   // Reads all objects from the file with the given file name and returns them as an Object[].
-   // Whoever calls the method will need to cast the Objects to their actual type
+   /**
+    * Reads all objects from a binary file.
+    *
+    * @param fileName the name of the file
+    * @return an Object array with all objects read from the file
+    * @throws FileNotFoundException if the file is not found
+    * @throws IOException if an error occurs while reading the file
+    * @throws ClassNotFoundException if an object's class cannot be found
+    */
    public static Object[] readArrayFromBinaryFile(String fileName) throws FileNotFoundException, IOException, ClassNotFoundException
    {
       ArrayList<Object> objs = new ArrayList<Object>();
